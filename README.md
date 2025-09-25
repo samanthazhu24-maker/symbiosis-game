@@ -17,3 +17,10 @@ replenish hunger, but will also eat the player's memories/emotions, making progr
 - The player runs out of days (mission over)
 - The player gets to much of their emotions consumed, losing sanity and becomes 
     one with the plants (mission aborted)
+
+## User Stories
+- As a user, I want to be able to add a plant to my backpack
+- As a user, I want to be able view the list of marked locations in my logbook
+- As a user, I want to be able to consume an item from my backpack to replenish health
+- As a user, I want to be able to add or remove entries in my logbook
+- As a user, I want to use a scanner on a location to check its radiation level
