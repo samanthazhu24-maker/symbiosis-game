@@ -5,8 +5,8 @@
 This project is a short survival click-through game set in a post-apocalyptic city, 
 where the player clicks through different locations to check radiation levels.
 The goal is to find radiation hotspots throughout the city, and add all of them into 
-a logbook before time runs out. Areas will also randomly reveal plants, which are stored 
-in an arbitrary-sized list.
+a logbook before time runs out. Areas will also contain plants, which are stored 
+in an arbitrary-sized list, in the player's backpack
 
 The player has a hunger level, which depletes over time, and they must eat plants 
 to restore hunger. Some plants are safe to eat, while others are mutated, and will 
