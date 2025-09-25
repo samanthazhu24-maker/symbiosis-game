@@ -1,10 +1,19 @@
-# My Personal Project
+# Final Project - Symbiosis
 
-## A subtitle
+## Introduction
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+This project is a short survival click-through game set in a post-apocalyptic city, 
+where the player clicks through different locations to check radiation levels.
+The goal is to find radiation hotspots throughout the city, and add all of them into 
+a logbook before time runs out. Areas will also randomly reveal plants, which are stored 
+in an arbitrary-sized list.
 
-An example of text with **bold** and *italic* fonts.  
+The player has a hunger level, which depletes over time, and they must eat plants 
+to restore hunger. Some plants are safe to eat, while others are mutated, and will 
+replenish hunger, but will also eat the player's memories/emotions, making progress harder.
+
+**The game has 3 main endings:**
+- The player successfully finds and logs all hotspots in the city (mission completed)
+- The player runs out of days (mission over)
+- The player gets to much of their emotions consumed, losing sanity and becomes 
+    one with the plants (mission aborted)
