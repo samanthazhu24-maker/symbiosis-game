@@ -35,7 +35,6 @@ public class Player {
          //stub
     }
 
-    // backpack !contains(p)
     // MODIFIES: this
     // EFFECTS: adds the plant p to backpack, removes plant from region
     public void addPlant(Plant p){
@@ -54,7 +53,7 @@ public class Player {
         return false;  //stub
     }
 
-    // getters 
+    // getters and setters
 
     public int getNourishment() {
         return nourishment;
@@ -70,6 +69,18 @@ public class Player {
 
     public List<Plant> getBackpackContents() {
         return backpack;
+    }
+
+    public void setNourishment(int n){
+        this.nourishment = n;
+    }
+
+    public void setSanity(int s){
+        this.sanity = s;
+    }
+
+    public void setMemoryLevel(int m){
+        this.memory = m;
     }
 
 }

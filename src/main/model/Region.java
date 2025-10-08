@@ -47,7 +47,7 @@ public class Region {
         return plants;
     }
 
-    public boolean IsHotSpot() {
+    public boolean isHotSpot() {
         return HotSpot;
     }
 
