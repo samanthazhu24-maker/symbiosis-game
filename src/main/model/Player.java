@@ -23,7 +23,10 @@ public class Player {
     // EFFECTS: constructs a Player object with full(100) sanity, 
     //  nourishment, memory, and an empty backpack 
     public Player() {
-        //stub
+        this.nourishment = 100;
+        this.memory = 100;
+        this.sanity = 100;
+        this.backpack = new ArrayList<Plant>();
     }
 
     // REQUIRES: backpack contains p

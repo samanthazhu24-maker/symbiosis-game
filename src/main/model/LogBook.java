@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -15,7 +16,7 @@ public class LogBook {
 
     // EFFECTS: constructs an empty LogBook object
     public LogBook() {
-        //stub
+        this.loggedRegions = new ArrayList<Region>();
     }
 
     // MODIFIES: this

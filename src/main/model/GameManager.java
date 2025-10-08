@@ -31,22 +31,23 @@ public class GameManager {
         // stub
     }
 
-    // EFFECTS: returns true if no days remain
+    // EFFECTS: returns true if no days remain, player has died, or player has gone insane
     public boolean isGameOver() {
         // stub
         return false;
     }
 
     // MODIFIES: this, region
-    // EFFECTS: marks the given region as explored and lets player collect plants
-    public void exploreRegion(Region region) {
-        // stub
+    // EFFECTS: marks the given region as explored, and
+    //          returns a list of plants in the region
+    public List<Plant> exploreRegion(Region region) {
+        return null;// stub
     }
 
     // MODIFIES: player
-    // EFFECTS: if region is a hotspot, applies radiation damage to player
-    public void scanRegion(Region region) {
-        // stub
+    // EFFECTS: prints out whether region is a hotspot
+    public String scanRegion(Region region) {
+        return "";// stub
     }
 
     // getters and setters

@@ -1,8 +1,91 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.*;
+
 public class GameManagerTest {
+
+    private GameManager testGameManager;
+    private Player testPlayer;
+    private List<Region> regions;
+    private Plant testPlant1;
+    private Plant testPlant2;
+    private Region safeRegion;
+    private Region hotSpotRegion;
+
+    @BeforeEach
+    void runBefore() {
+        testPlayer = new Player();
+        safeRegion = new Region("Downtown Alley");
+        hotSpotRegion = new Region("Burned Square");
+        regions = new ArrayList<>();
+        regions.add(safeRegion);
+        regions.add(hotSpotRegion);
+        hotSpotRegion.getRegionPlants().add(testPlant1);
+        hotSpotRegion.getRegionPlants().add(testPlant2);
+        testPlant1 =  new Plant("Sunflower", "Bright and tasty!", 
+            25, 0, 0);
+        testPlant2 = new Plant ("Wakeflower", "It's warm.",
+            20, 20, 20);
+        testGameManager = new GameManager(testPlayer, regions, 10);
+    }
+
+    @Test
+    void testConstructor() {
+        assertEquals(testPlayer, testGameManager.getPlayer());
+        assertEquals(10, testGameManager.getDaysLeft());
+        assertEquals(regions, testGameManager.getRegions());
+    }
+
+    @Test 
+    void testNextDay() {
+        testGameManager.nextDay();
+        assertEquals(9, testGameManager.getDaysLeft());
+        testGameManager.setDaysLeft(1);
+
+        //boundary
+        testGameManager.nextDay();
+        assertEquals(0, testGameManager.getDaysLeft());
+        //doesn't become negative
+        testGameManager.nextDay();
+        assertEquals(0, testGameManager.getDaysLeft());
+
+    }
+
+    @Test 
+    void testIsGameOver() {
+        testGameManager.setDaysLeft(0);
+        assertTrue(testGameManager.isGameOver());
+
+        testGameManager.setDaysLeft(5);
+        testPlayer.setNourishment(0);
+        assertTrue(testGameManager.isGameOver());
+
+        testPlayer.setNourishment(50);
+        testPlayer.setSanity(0);
+        assertTrue(testGameManager.isGameOver());
+    }
+
+    @Test
+    void testExploreRegion() {
+
+        List<Plant> returnedPlants = testGameManager.exploreRegion(hotSpotRegion);
+
+        assertTrue(hotSpotRegion.isExplored());
+
+        assertEquals(2, returnedPlants.size());
+        assertTrue(returnedPlants.contains(testPlant1));
+        assertTrue(returnedPlants.contains(testPlant2));
+
+        // region’s plant list is untouched for now
+        assertEquals(0, hotSpotRegion.getRegionPlants().size());
+
+        
+    }
 
 
     

@@ -21,7 +21,7 @@ public class PlantTest {
     void testConstructor(){
         assertEquals("Veined Tomato", testPlant.getSpecies());
         assertEquals("Its stalks pulsate with a dark red liquid. Smells like pennies.", 
-            testPlant.getSpecies());
+            testPlant.getDescription());
         assertEquals(30, testPlant.getNutrition());
         assertEquals(30, testPlant.getSanityDrain());
         assertEquals(30, testPlant.getMemoryDrain());

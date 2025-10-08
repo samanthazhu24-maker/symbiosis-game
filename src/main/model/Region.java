@@ -1,6 +1,6 @@
 package model;
 
-import java.util.List;
+import java.util.*;
 
 /*
  * Represents a location in the city that the player can explore
@@ -21,7 +21,13 @@ public class Region {
     //          randomly generates a list of plants (may be empty);
     //          randomly determines if the region is a radiation hotspot 
     public Region(String name) {
-        // stub;
+        this.name = name;
+        this.explored = false;
+
+        Random Rand = new Random();
+        this.HotSpot = Rand.nextBoolean();
+
+        this.plants = new ArrayList<Plant>();
     }
 
     // MODIFIES: this

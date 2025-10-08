@@ -28,7 +28,11 @@ public class Plant {
     // EFFECTS: constructs a Plant object with given species name, description, 
     //  nutrition level, sanityDrain, and memoryDrain
     public Plant(String sp, String descr, int nutri, int sanDrain, int memDrain) {
-        //stub
+        this.species = sp;
+        this.description = descr;
+        this.nutrition = nutri;
+        this.sanityDrain = sanDrain;
+        this.memoryDrain = memDrain;
     }
 
 

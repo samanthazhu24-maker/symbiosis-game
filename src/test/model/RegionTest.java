@@ -19,7 +19,7 @@ public class RegionTest {
         testRegion = new Region("Downtown alley");
         safePlant =  new Plant("Sunflower", "Bright and tasty!", 
             25, 0, 0);
-        mutantPlant = new Plant ("Wakeflower", "It's warm.",
+        mutantPlant = new Plant ("Mutated Sunflower", "It's warm.",
             20, 20, 20);
     }
 
