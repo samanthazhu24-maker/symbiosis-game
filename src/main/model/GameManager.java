@@ -1,0 +1,78 @@
+package model;
+
+import java.util.List;
+
+/*
+ * Controls the game and tracks its state
+ *
+ * Keeps track of the player, all regions in the city, and the current day.
+ * Handles actions like scanning/exploring regions
+ * Determines if the game has ended
+ */
+
+public class GameManager {
+
+    private Player player;
+    private List<Region> regions;
+    private int daysLeft;
+
+// EFFECTS: constructs a GameManager with given player, list of regions, and total days
+    public GameManager(Player player, List<Region> regions, int daysLeft) {
+        this.player = player;
+        this.regions = regions;
+        this.daysLeft = daysLeft;
+    }
+
+    // stub methods
+
+    // MODIFIES: this
+    // EFFECTS: decreases day count by 1
+    public void nextDay() {
+        // stub
+    }
+
+    // EFFECTS: returns true if no days remain
+    public boolean isGameOver() {
+        // stub
+        return false;
+    }
+
+    // MODIFIES: this, region
+    // EFFECTS: marks the given region as explored and lets player collect plants
+    public void exploreRegion(Region region) {
+        // stub
+    }
+
+    // MODIFIES: player
+    // EFFECTS: if region is a hotspot, applies radiation damage to player
+    public void scanRegion(Region region) {
+        // stub
+    }
+
+    // getters and setters
+    public Player getPlayer() {
+        return player;
+    }
+
+    public List<Region> getRegions() {
+        return regions;
+    }
+
+    public int getDaysLeft() {
+        return daysLeft;
+    }
+
+    // setters
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void setRegions(List<Region> regions) {
+        this.regions = regions;
+    }
+
+    public void setDaysLeft(int daysLeft) {
+        this.daysLeft = daysLeft;
+    }
+
+}

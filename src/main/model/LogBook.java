@@ -1,0 +1,44 @@
+package model;
+
+import java.util.List;
+
+/*
+ * Represents the player's logbook of radiation hotspots.
+ *
+ * Stores the scanned and logged hotspot regions
+ * Contains methods to add, remove, and view logged hotspots
+ */
+
+public class LogBook {
+
+    private List<Region> loggedRegions;
+
+    // EFFECTS: constructs an empty LogBook object
+    public LogBook() {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds given region to logbook if not already logged
+    public void addRegion(Region r) {
+        //stub
+    }
+
+    // MODIFIES: this
+    // EFFECTS: removes given region to logbook, if present
+    public void removeRegion(Region r) {
+        //stub
+    }
+
+    // EFFECTS: returns true if given region is already in logbook
+    public boolean isLogged(Region r) {
+        return false; //stub
+    }
+
+    // getters
+
+    public List<Region> getLoggedRegions() {
+        return loggedRegions;
+    }
+
+}
