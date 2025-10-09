@@ -16,6 +16,8 @@ public class GameManager {
     private List<Region> regions;
     private int daysLeft;
 
+    private int dailyNourishmentLoss = 40; // default value
+
 // EFFECTS: constructs a GameManager with given player, list of regions, and total days
     public GameManager(Player player, List<Region> regions, int daysLeft) {
         this.player = player;
@@ -28,7 +30,10 @@ public class GameManager {
     // MODIFIES: this
     // EFFECTS: decreases day count by 1
     public void nextDay() {
-        // stub
+        
+        // // decrease nourishment daily
+        // int newNourishment = player.getNourishment() - dailyNourishmentLoss; 
+        // player.setNourishment(Math.max(newNourishment, 0)); // don't go below 0
     }
 
     // EFFECTS: returns true if no days remain, player has died, or player has gone insane

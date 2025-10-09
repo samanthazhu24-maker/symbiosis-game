@@ -35,6 +35,27 @@ public class Plant {
         this.memoryDrain = memDrain;
     }
 
+    // Static plant database
+    public static final List<Plant> PLANT_DATABASE = new ArrayList<>();
+
+    static {
+        PLANT_DATABASE.add(new Plant("Sunflower", "Bright and edible!", 15, 
+                0, 0));
+        PLANT_DATABASE.add(new Plant("Potato Plant", "Delicious and Hearty.", 30, 
+                0, 0));        
+        PLANT_DATABASE.add(new Plant("Wakeflower", "It's warm.", 15, 
+                10, 5));
+        PLANT_DATABASE.add(new Plant("Fasciated Daisy", 
+        "Looking at it makes your intestines hurt, but at least it smells fine.", 10, 
+                5, 5));       
+        PLANT_DATABASE.add(new Plant("Veined Tomato", 
+                "Its stalks pulsate with a strange red liquid. Smells like pennies.", 
+                20, 15, 20));
+        PLANT_DATABASE.add(new Plant("DermaFruit", "Berries with tiny, wriggling pores." , 
+                10, 10, 10));
+        // add more plants as needed
+    }
+
 
     // getters
 

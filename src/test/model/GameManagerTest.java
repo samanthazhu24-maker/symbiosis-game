@@ -45,8 +45,13 @@ public class GameManagerTest {
     void testNextDay() {
         testGameManager.nextDay();
         assertEquals(9, testGameManager.getDaysLeft());
+        assertEquals(60, testGameManager.getPlayer().getNourishment());
+        testGameManager.nextDay();
+        assertEquals(8, testGameManager.getDaysLeft());
+        assertEquals(20, testGameManager.getPlayer().getNourishment());
+        
+        
         testGameManager.setDaysLeft(1);
-
         //boundary
         testGameManager.nextDay();
         assertEquals(0, testGameManager.getDaysLeft());
