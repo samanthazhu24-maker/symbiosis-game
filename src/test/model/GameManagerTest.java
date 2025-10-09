@@ -74,6 +74,8 @@ public class GameManagerTest {
         testPlayer.setNourishment(50);
         testPlayer.setSanity(0);
         assertTrue(testGameManager.isGameOver());
+        testPlayer.setSanity(10);
+        assertFalse(testGameManager.isGameOver());
     }
 
     @Test

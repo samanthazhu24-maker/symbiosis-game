@@ -30,7 +30,7 @@ public class RegionTest {
         assertNotNull(testRegion.getRegionPlants());
 
         // because hotspot boolean is generated randomly
-        assertTrue(testRegion.isHotSpot() || !testRegion.isHotSpot());
+        assertNotNull(testRegion.isHotSpot());
 
     }
 

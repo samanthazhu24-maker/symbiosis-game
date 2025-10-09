@@ -38,7 +38,7 @@ public class GameManager {
 
     // EFFECTS: returns true if no days remain, player has died, or player has gone insane
     public boolean isGameOver() {
-        if(daysLeft==0 || player.isInsane() || player.isDead()){
+        if (daysLeft == 0 || player.isInsane() || player.isDead()) {
             return true;
         }
         return false;
@@ -52,12 +52,6 @@ public class GameManager {
         return region.getRegionPlants();
     }
 
-    // MODIFIES: player
-    // EFFECTS: prints out whether region is a hotspot
-    public String scanRegion(Region region) {
-        return "";// stub
-    }
-
     // getters and setters
     public Player getPlayer() {
         return player;
@@ -69,15 +63,6 @@ public class GameManager {
 
     public int getDaysLeft() {
         return daysLeft;
-    }
-
-    // setters
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
-
-    public void setRegions(List<Region> regions) {
-        this.regions = regions;
     }
 
     public void setDaysLeft(int daysLeft) {

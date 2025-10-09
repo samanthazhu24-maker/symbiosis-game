@@ -33,16 +33,16 @@ public class Region {
     // MODIFIES: this
     // EFFECTS: marks this region as explored
     public void markExplored() {
-       this.explored = true;
+        this.explored = true;
     }
 
     // REQUIRES: p exists in region's plants
     // MODIFIES: this
     // EFFECTS: removes given plant from region's list of plants
-    public void removePlant(Plant p){
+    public void removePlant(Plant p) {
         plants.remove(p);
     }
-    
+
     // getters
 
     public String getName() {

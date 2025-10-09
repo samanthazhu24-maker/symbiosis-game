@@ -22,8 +22,8 @@ public class LogBook {
     // MODIFIES: this
     // EFFECTS: adds given region to logbook if not already logged
     public void addRegion(Region r) {
-        if(!isLogged(r)) {
-             loggedRegions.add(r);
+        if (!isLogged(r)) {
+            loggedRegions.add(r);
         }
        
     }

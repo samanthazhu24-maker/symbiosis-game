@@ -50,20 +50,20 @@ public class Player {
 
     // MODIFIES: this
     // EFFECTS: adds the plant p to backpack, removes plant from region
-    public void addPlant(Plant p){
-         backpack.add(p);
+    public void addPlant(Plant p) {
+        backpack.add(p);
     }
 
     // EFFECTS: returns if player has died of starvation
     // (nourishment <= 0)
     public boolean isDead() {
-        return nourishment<=0;
+        return nourishment <= 0;
     }
 
     // EFFECTS: returns if player has gone insane 
     // (sanity <= 0)
     public boolean isInsane() {
-        return sanity<=0;
+        return sanity <= 0;
     }
 
     // getters and setters

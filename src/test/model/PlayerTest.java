@@ -38,7 +38,8 @@ public class PlayerTest {
     void testAddPlant() {
         testPlayer.addPlant(safePlant);
         List<Plant> contents = testPlayer.getBackpackContents();
-        assertTrue(contents.contains(safePlant) || contents.isEmpty()); 
+        assertTrue(contents.contains(safePlant)); 
+        assertFalse(contents.isEmpty());
 
     }
 
