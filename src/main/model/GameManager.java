@@ -30,15 +30,17 @@ public class GameManager {
     // MODIFIES: this
     // EFFECTS: decreases day count by 1
     public void nextDay() {
-        
-        // // decrease nourishment daily
-        // int newNourishment = player.getNourishment() - dailyNourishmentLoss; 
-        // player.setNourishment(Math.max(newNourishment, 0)); // don't go below 0
+        daysLeft = Math.max(daysLeft - 1, 0); // prevents negative days
+        // decrease nourishment daily
+        int newNourishment = player.getNourishment() - dailyNourishmentLoss; 
+        player.setNourishment(Math.max(newNourishment, 0)); // don't go below 0
     }
 
     // EFFECTS: returns true if no days remain, player has died, or player has gone insane
     public boolean isGameOver() {
-        // stub
+        if(daysLeft==0 || player.isInsane() || player.isDead()){
+            return true;
+        }
         return false;
     }
 
@@ -46,7 +48,8 @@ public class GameManager {
     // EFFECTS: marks the given region as explored, and
     //          returns a list of plants in the region
     public List<Plant> exploreRegion(Region region) {
-        return null;// stub
+        region.markExplored();
+        return region.getRegionPlants();
     }
 
     // MODIFIES: player

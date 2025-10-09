@@ -25,12 +25,13 @@ public class GameManagerTest {
         regions = new ArrayList<>();
         regions.add(safeRegion);
         regions.add(hotSpotRegion);
-        hotSpotRegion.getRegionPlants().add(testPlant1);
-        hotSpotRegion.getRegionPlants().add(testPlant2);
+
         testPlant1 =  new Plant("Sunflower", "Bright and tasty!", 
             25, 0, 0);
         testPlant2 = new Plant("Wakeflower", "It's warm.",
             20, 20, 20);
+        hotSpotRegion.getRegionPlants().add(testPlant1);
+        hotSpotRegion.getRegionPlants().add(testPlant2);
         testGameManager = new GameManager(testPlayer, regions, 10);
     }
 
@@ -87,7 +88,7 @@ public class GameManagerTest {
         assertTrue(returnedPlants.contains(testPlant2));
 
         // region’s plant list is untouched for now
-        assertEquals(0, hotSpotRegion.getRegionPlants().size());
+        assertEquals(2, hotSpotRegion.getRegionPlants().size());
 
         
     }
