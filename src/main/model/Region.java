@@ -13,7 +13,7 @@ public class Region {
 
     private String name;
     private List<Plant> plants;
-    private boolean HotSpot;
+    private boolean hotSpot;
     private boolean explored;
 
 
@@ -24,8 +24,8 @@ public class Region {
         this.name = name;
         this.explored = false;
 
-        Random Rand = new Random();
-        this.HotSpot = Rand.nextBoolean();
+        Random rand = new Random();
+        this.hotSpot = rand.nextBoolean();
 
         this.plants = new ArrayList<Plant>();
     }
@@ -54,7 +54,7 @@ public class Region {
     }
 
     public boolean isHotSpot() {
-        return HotSpot;
+        return hotSpot;
     }
 
     public boolean isExplored() {

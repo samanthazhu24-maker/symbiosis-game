@@ -29,7 +29,7 @@ public class GameManagerTest {
         hotSpotRegion.getRegionPlants().add(testPlant2);
         testPlant1 =  new Plant("Sunflower", "Bright and tasty!", 
             25, 0, 0);
-        testPlant2 = new Plant ("Wakeflower", "It's warm.",
+        testPlant2 = new Plant("Wakeflower", "It's warm.",
             20, 20, 20);
         testGameManager = new GameManager(testPlayer, regions, 10);
     }

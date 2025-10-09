@@ -18,9 +18,9 @@ public class PlayerTest {
 
         testPlayer = new Player();
         safePlant =  new Plant("Sunflower", "Bright and tasty!", 
-            25, 0, 0);
-        mutantPlant = new Plant ("Wakeflower", "It's warm.",
-            20, 20, 20);
+                25, 0, 0);
+        mutantPlant = new Plant("Wakeflower", "It's warm.",
+                20, 20, 20);
 
     }
 
@@ -86,7 +86,7 @@ public class PlayerTest {
     }
 
     @Test
-    void testStatsWithinBoundaries(){
+    void testStatsWithinBoundaries() {
         testPlayer.setNourishment(81);
         testPlayer.setSanity(19);
         testPlayer.setMemoryLevel(19);

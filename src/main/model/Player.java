@@ -34,26 +34,36 @@ public class Player {
     // EFFECTS: nourishment, sanity, and memory levels are updated 
     //  according to the plant's nutrition, sanityDrain, and MemoryDrain levels.
     //  Plant object eaten is also removed from backpack
-    public void eatPlant(Plant p){
-         //stub
+    public void eatPlant(Plant p) {
+
+        nourishment += p.getNutrition();
+        sanity -= p.getSanityDrain();
+        memory -= p.getMemoryDrain();
+
+        // clamp values
+        nourishment = Math.max(0, Math.min(100, nourishment));
+        sanity = Math.max(0, Math.min(100, sanity));
+        memory = Math.max(0, Math.min(100, memory));
+
+        backpack.remove(p);       
     }
 
     // MODIFIES: this
     // EFFECTS: adds the plant p to backpack, removes plant from region
     public void addPlant(Plant p){
-         //stub
+         backpack.add(p);
     }
 
     // EFFECTS: returns if player has died of starvation
     // (nourishment <= 0)
     public boolean isDead() {
-        return false;  //stub
+        return nourishment<=0;
     }
 
     // EFFECTS: returns if player has gone insane 
     // (sanity <= 0)
     public boolean isInsane() {
-        return false;  //stub
+        return sanity<=0;
     }
 
     // getters and setters
@@ -74,15 +84,15 @@ public class Player {
         return backpack;
     }
 
-    public void setNourishment(int n){
+    public void setNourishment(int n) {
         this.nourishment = n;
     }
 
-    public void setSanity(int s){
+    public void setSanity(int s) {
         this.sanity = s;
     }
 
-    public void setMemoryLevel(int m){
+    public void setMemoryLevel(int m) {
         this.memory = m;
     }
 

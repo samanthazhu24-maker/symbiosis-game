@@ -11,17 +11,17 @@ public class PlantTest {
     private Plant testPlant;
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testPlant = new Plant("Veined Tomato", 
         "Its stalks pulsate with a dark red liquid. Smells like pennies.", 
         30, 30, 30);
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals("Veined Tomato", testPlant.getSpecies());
         assertEquals("Its stalks pulsate with a dark red liquid. Smells like pennies.", 
-            testPlant.getDescription());
+                testPlant.getDescription());
         assertEquals(30, testPlant.getNutrition());
         assertEquals(30, testPlant.getSanityDrain());
         assertEquals(30, testPlant.getMemoryDrain());
