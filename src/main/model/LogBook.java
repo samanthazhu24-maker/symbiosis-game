@@ -22,18 +22,21 @@ public class LogBook {
     // MODIFIES: this
     // EFFECTS: adds given region to logbook if not already logged
     public void addRegion(Region r) {
-        //stub
+        if(!isLogged(r)) {
+             loggedRegions.add(r);
+        }
+       
     }
 
     // MODIFIES: this
     // EFFECTS: removes given region to logbook, if present
     public void removeRegion(Region r) {
-        //stub
+        loggedRegions.remove(r);
     }
 
     // EFFECTS: returns true if given region is already in logbook
     public boolean isLogged(Region r) {
-        return false; //stub
+        return loggedRegions.contains(r);
     }
 
     // getters
