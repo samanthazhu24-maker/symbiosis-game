@@ -81,16 +81,17 @@ public class GameManagerTest {
     @Test
     void testExploreRegion() {
 
+        int initSize = hotSpotRegion.getRegionPlants().size();
+
         List<Plant> returnedPlants = testGameManager.exploreRegion(hotSpotRegion);
 
         assertTrue(hotSpotRegion.isExplored());
 
-        assertEquals(2, returnedPlants.size());
         assertTrue(returnedPlants.contains(testPlant1));
         assertTrue(returnedPlants.contains(testPlant2));
 
         // region’s plant list is untouched for now
-        assertEquals(2, hotSpotRegion.getRegionPlants().size());
+        assertEquals(initSize, hotSpotRegion.getRegionPlants().size());
 
         
     }

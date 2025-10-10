@@ -43,19 +43,20 @@ public class RegionTest {
 
     @Test
     void testRemovePlants() {
-        // simulate region having plants
         List<Plant> regionPlants = testRegion.getRegionPlants();
+        int initSize = regionPlants.size();
+
         regionPlants.add(safePlant);
         regionPlants.add(mutantPlant);
 
-        assertEquals(2, regionPlants.size());
+        assertEquals(initSize + 2, regionPlants.size());
         testRegion.removePlant(safePlant);
-        assertEquals(1, regionPlants.size());
+        assertEquals(initSize + 1, regionPlants.size());
         assertFalse(regionPlants.contains(safePlant));
         assertTrue(regionPlants.contains(mutantPlant));
 
         testRegion.removePlant(mutantPlant);
-        assertEquals(0, regionPlants.size());
+        assertEquals(initSize, regionPlants.size());
         assertFalse(regionPlants.contains(mutantPlant));
     }
 

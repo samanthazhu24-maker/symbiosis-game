@@ -27,8 +27,30 @@ public class Region {
         Random rand = new Random();
         this.hotSpot = rand.nextBoolean();
 
+        // generating random plants in region
         this.plants = new ArrayList<Plant>();
+        int numPlants = 3; // # of plants per region (modifiable)
+        List<Plant> allPlants = Plant.PLANT_DATABASE;
+        for (int i = 0; i < numPlants; i++) {
+            int randomIndex = rand.nextInt(allPlants.size());
+            Plant selectedPlant = allPlants.get(randomIndex);
+            plants.add(selectedPlant);
+        }
+
+
     }
+
+        // Static region database
+    public static final List<Region> REGION_DATABASE = new ArrayList<>();
+    static {
+        REGION_DATABASE.add(new Region("Downtown Alley"));
+        REGION_DATABASE.add(new Region("City Center"));
+        REGION_DATABASE.add(new Region("Graveyard"));
+        REGION_DATABASE.add(new Region("Burned Square"));
+        REGION_DATABASE.add(new Region("Public Library"));
+        REGION_DATABASE.add(new Region("Homeless Shelter"));
+    }
+
 
     // MODIFIES: this
     // EFFECTS: marks this region as explored

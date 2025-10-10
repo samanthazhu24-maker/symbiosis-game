@@ -49,7 +49,7 @@ public class Player {
     }
 
     // MODIFIES: this
-    // EFFECTS: adds the plant p to backpack, removes plant from region
+    // EFFECTS: adds the plant p to backpack
     public void addPlant(Plant p) {
         backpack.add(p);
     }
