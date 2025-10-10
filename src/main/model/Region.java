@@ -29,9 +29,9 @@ public class Region {
 
         // generating random plants in region
         this.plants = new ArrayList<Plant>();
-        int numPlants = 3; // # of plants per region (modifiable)
+        int plantCount = 1 + rand.nextInt(5); // 1 to 6 plants
         List<Plant> allPlants = Plant.PLANT_DATABASE;
-        for (int i = 0; i < numPlants; i++) {
+        for (int i = 0; i < plantCount; i++) {
             int randomIndex = rand.nextInt(allPlants.size());
             Plant selectedPlant = allPlants.get(randomIndex);
             plants.add(selectedPlant);
@@ -42,7 +42,7 @@ public class Region {
 
         // Static region database
     public static final List<Region> REGION_DATABASE = new ArrayList<>();
-    
+
     static {
         REGION_DATABASE.add(new Region("Downtown Alley"));
         REGION_DATABASE.add(new Region("City Center"));
