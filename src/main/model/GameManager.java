@@ -14,6 +14,7 @@ public class GameManager {
 
     private Player player;
     private List<Region> regions;
+    private LogBook logbook;
     private int daysLeft;
 
     private int dailyNourishmentLoss = 40; // default value
@@ -23,6 +24,7 @@ public class GameManager {
         this.player = player;
         this.regions = regions;
         this.daysLeft = daysLeft;
+        this.logbook = new LogBook();
     }
 
     // stub methods
@@ -63,6 +65,10 @@ public class GameManager {
 
     public int getDaysLeft() {
         return daysLeft;
+    }
+
+    public LogBook getLogbook() {
+        return logbook;
     }
 
     public void setDaysLeft(int daysLeft) {

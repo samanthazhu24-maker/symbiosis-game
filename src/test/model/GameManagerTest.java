@@ -40,6 +40,7 @@ public class GameManagerTest {
         assertEquals(testPlayer, testGameManager.getPlayer());
         assertEquals(10, testGameManager.getDaysLeft());
         assertEquals(regions, testGameManager.getRegions());
+        assertNotNull(testGameManager.getLogbook());
     }
 
     @Test 

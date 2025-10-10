@@ -52,7 +52,7 @@ public class Plant {
         PLANT_DATABASE.add(new Plant("Veined Tomato", 
                 "Its stalks pulsate with a strange red liquid. Smells like pennies.", 
                 20, 15, 20));
-        PLANT_DATABASE.add(new Plant("DermaFruit", "Berries with tiny, wriggling pores.", 
+        PLANT_DATABASE.add(new Plant("Dermafruit", "Berries with tiny, wriggling pores.", 
                 10, 10, 10));
         // add more plants as needed
     }

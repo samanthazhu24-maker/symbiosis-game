@@ -42,6 +42,7 @@ public class Region {
 
         // Static region database
     public static final List<Region> REGION_DATABASE = new ArrayList<>();
+    
     static {
         REGION_DATABASE.add(new Region("Downtown Alley"));
         REGION_DATABASE.add(new Region("City Center"));
