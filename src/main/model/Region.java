@@ -83,8 +83,7 @@ public class Region {
     public boolean isExplored() {
         return explored;
     }
-
-
+    
 
 }
 

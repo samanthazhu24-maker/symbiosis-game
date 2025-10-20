@@ -24,3 +24,8 @@ replenish hunger, but will also eat the player's memories/emotions, making progr
 - As a user, I want to be able to consume an item from my backpack to replenish health
 - As a user, I want to be able to add or remove entries in my logbook
 - As a user, I want to use a scanner on a location to check its radiation level
+
+- As a user, I want to have the option to save my current game progress
+- As a user, I want to be able to load and open my previously saved game file 
+
+
