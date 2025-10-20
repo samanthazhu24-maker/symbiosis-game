@@ -2,6 +2,8 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONObject;
+import persistence.Writable;
 
 /*
  * Represents a plant the player can eat
@@ -10,7 +12,7 @@ import java.util.List;
  * Some plants also reduce player's memory or sanity when eaten
  */
 
-public class Plant {
+public class Plant implements Writable{
 
     private String species;
     private String description;
@@ -80,6 +82,9 @@ public class Plant {
         return memoryDrain;
     }
 
-
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
 
 }

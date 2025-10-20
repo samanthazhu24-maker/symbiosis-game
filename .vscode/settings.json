@@ -8,5 +8,6 @@
         "lib/**/*.jar"
     ],
     "java.checkstyle.configuration": "${workspaceFolder}/checkstyle.xml",
-    "java.checkstyle.version": "12.0.0"
+    "java.checkstyle.version": "12.0.0",
+    "java.compile.nullAnalysis.mode": "automatic"
 }

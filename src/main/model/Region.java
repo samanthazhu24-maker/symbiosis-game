@@ -1,6 +1,9 @@
 package model;
 
 import java.util.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 
 /*
  * Represents a location in the city that the player can explore
@@ -9,7 +12,7 @@ import java.util.*;
  * Tracks if region has been explored, and if it is a radiation hotspot
  */
 
-public class Region {
+public class Region implements Writable{
 
     private String name;
     private List<Plant> plants;
@@ -82,6 +85,16 @@ public class Region {
 
     public boolean isExplored() {
         return explored;
+    }
+
+    @Override 
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: returns backpack contents as JSON array
+    private JSONArray plantsToJson() {
+        return null;
     }
     
 

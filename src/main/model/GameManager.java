@@ -1,6 +1,10 @@
 package model;
 
 import java.util.List;
+import persistence.Writable;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 
 /*
  * Controls the game and tracks its state
@@ -10,7 +14,7 @@ import java.util.List;
  * Determines if the game has ended
  */
 
-public class GameManager {
+public class GameManager implements Writable{
 
     private Player player;
     private List<Region> regions;
@@ -73,6 +77,16 @@ public class GameManager {
 
     public void setDaysLeft(int daysLeft) {
         this.daysLeft = daysLeft;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: returns the regions in this game manager as a JSON array
+    private JSONArray regionsToJson() {
+        return null;
     }
 
 }

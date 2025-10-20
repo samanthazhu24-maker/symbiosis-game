@@ -2,6 +2,9 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 
 /*
  * Represents the player's logbook of radiation hotspots.
@@ -10,7 +13,7 @@ import java.util.List;
  * Contains methods to add, remove, and view logged hotspots
  */
 
-public class LogBook {
+public class LogBook implements Writable{
 
     private List<Region> loggedRegions;
 
@@ -43,6 +46,16 @@ public class LogBook {
 
     public List<Region> getLoggedRegions() {
         return loggedRegions;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: returns logged regions as a JSON array
+    private JSONArray regionsToJson() {
+        return null;
     }
 
 }

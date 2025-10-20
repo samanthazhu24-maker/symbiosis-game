@@ -2,6 +2,9 @@ package model;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import persistence.Writable;
 
 /*
  * Represents the player exploring a post-apocalyptic city
@@ -12,7 +15,7 @@ import java.util.List;
  *      inside a log book
  */
 
-public class Player {
+public class Player implements Writable{
 
     private List<Plant> backpack;
     // vitals all range from 0-100
@@ -94,6 +97,16 @@ public class Player {
 
     public void setMemoryLevel(int m) {
         this.memory = m;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return null;
+    }
+
+    // EFFECTS: returns backpack contents as JSON array
+    private JSONArray backpackToJson() {
+        return null;
     }
 
 }
