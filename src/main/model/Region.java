@@ -12,7 +12,7 @@ import persistence.Writable;
  * Tracks if region has been explored, and if it is a radiation hotspot
  */
 
-public class Region implements Writable{
+public class Region implements Writable {
 
     private String name;
     private List<Plant> plants;
@@ -53,6 +53,12 @@ public class Region implements Writable{
         REGION_DATABASE.add(new Region("Burned Square"));
         REGION_DATABASE.add(new Region("Public Library"));
         REGION_DATABASE.add(new Region("Homeless Shelter"));
+        REGION_DATABASE.add(new Region("Sketchy Mall"));
+        REGION_DATABASE.add(new Region("City Hospital"));
+        REGION_DATABASE.add(new Region("Overcooked Lake"));
+        REGION_DATABASE.add(new Region("Peace Memorial Museam"));
+        REGION_DATABASE.add(new Region("Chinatown"));
+        REGION_DATABASE.add(new Region("Charred Café street"));
     }
 
 

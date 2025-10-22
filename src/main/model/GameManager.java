@@ -14,7 +14,7 @@ import org.json.JSONObject;
  * Determines if the game has ended
  */
 
-public class GameManager implements Writable{
+public class GameManager implements Writable {
 
     private Player player;
     private List<Region> regions;

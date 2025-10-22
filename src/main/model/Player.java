@@ -15,7 +15,7 @@ import persistence.Writable;
  *      inside a log book
  */
 
-public class Player implements Writable{
+public class Player implements Writable {
 
     private List<Plant> backpack;
     // vitals all range from 0-100

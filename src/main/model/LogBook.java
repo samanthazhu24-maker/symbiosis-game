@@ -13,7 +13,7 @@ import persistence.Writable;
  * Contains methods to add, remove, and view logged hotspots
  */
 
-public class LogBook implements Writable{
+public class LogBook implements Writable {
 
     private List<Region> loggedRegions;
 

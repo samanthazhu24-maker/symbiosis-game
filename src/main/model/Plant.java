@@ -12,7 +12,7 @@ import persistence.Writable;
  * Some plants also reduce player's memory or sanity when eaten
  */
 
-public class Plant implements Writable{
+public class Plant implements Writable {
 
     private String species;
     private String description;

@@ -1,0 +1,58 @@
+{
+  "player": {
+    "health": 80,
+    "energy": 90,
+    "hydration": 95,
+    "backpack": [
+      {"name": "Aloe Vera", "type": "Medicinal"},
+      {"name": "Cactus", "type": "Water"}
+    ]
+  },
+  "logbook": {
+    "loggedRegions": ["Desert", "Swamp"]
+  },
+  "regions": [
+    {
+      "name": "Desert",
+      "explored": true,
+      "plants": [
+        {"name": "Cactus", "type": "Water"},
+        {"name": "Agave", "type": "Medicinal"}
+      ],
+      "radiationLevel": 5
+    },
+    {
+      "name": "Swamp",
+      "explored": false,
+      "plants": [
+        {"name": "Sundew", "type": "Carnivorous"}
+      ],
+      "radiationLevel": 3
+    },
+    {
+      "name": "Forest",
+      "explored": false,
+      "plants": [
+        {"name": "Fern", "type": "Common"}
+      ],
+      "radiationLevel": 1
+    },
+    {
+      "name": "Mountains",
+      "explored": false,
+      "plants": [
+        {"name": "Moss", "type": "Common"}
+      ],
+      "radiationLevel": 2
+    },
+    {
+      "name": "Plains",
+      "explored": false,
+      "plants": [
+        {"name": "Grass", "type": "Common"}
+      ],
+      "radiationLevel": 1
+    }
+  ],
+  "daysLeft": 6
+}

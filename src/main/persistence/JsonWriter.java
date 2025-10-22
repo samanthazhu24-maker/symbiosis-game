@@ -2,6 +2,7 @@
 // Modeled after the CPSC210 JsonSerializationDemo sample application
 
 package persistence;
+
 import model.GameManager;
 import java.io.*;
 
