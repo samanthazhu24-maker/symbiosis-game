@@ -99,14 +99,25 @@ public class Player implements Writable {
         this.memory = m;
     }
 
-    @Override
-    public JSONObject toJson() {
-        return null;
-    }
+   @Override
+   public JSONObject toJson() {
+       JSONObject json = new JSONObject();
+       json.put("nourishment", nourishment);
+       json.put("sanity", sanity);
+       json.put("memory", memory); 
+       json.put("backpack", backpackToJson());
+       return json;
+   }
 
-    // EFFECTS: returns backpack contents as JSON array
-    private JSONArray backpackToJson() {
-        return null;
-    }
+
+   // EFFECTS: returns backpack contents as JSON array
+   private JSONArray backpackToJson() {
+       JSONArray jsonArray = new JSONArray();
+       for (Plant p : backpack) {
+           jsonArray.put(p.toJson());
+       }
+       return jsonArray;
+   }
+
 
 }

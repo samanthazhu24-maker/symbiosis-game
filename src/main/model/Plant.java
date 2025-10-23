@@ -82,9 +82,16 @@ public class Plant implements Writable {
         return memoryDrain;
     }
 
-    @Override
-    public JSONObject toJson() {
-        return null;
-    }
+   @Override
+   public JSONObject toJson() {
+       JSONObject json = new JSONObject();
+       json.put("species", species);
+       json.put("description", description);
+       json.put("nutrition", nutrition);
+       json.put("sanityDrain", sanityDrain);
+       json.put("memoryDrain", memoryDrain);
+       return json;
+   }
+
 
 }

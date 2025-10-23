@@ -1,58 +1,83 @@
 {
+  "daysLeft": 6,
   "player": {
-    "health": 80,
-    "energy": 90,
-    "hydration": 95,
+    "nourishment": 80,
+    "sanity": 90,
+    "memory": 95,
     "backpack": [
-      {"name": "Aloe Vera", "type": "Medicinal"},
-      {"name": "Cactus", "type": "Water"}
+      {
+        "species": "Sunflower",
+        "description": "Bright and edible!",
+        "nutrition": 15,
+        "sanityDrain": 0,
+        "memoryDrain": 0
+      },
+      {
+        "species": "Potato Plant",
+        "description": "Delicious and Hearty.",
+        "nutrition": 30,
+        "sanityDrain": 0,
+        "memoryDrain": 0
+      }
     ]
-  },
-  "logbook": {
-    "loggedRegions": ["Desert", "Swamp"]
   },
   "regions": [
     {
-      "name": "Desert",
+      "name": "Downtown Alley",
       "explored": true,
+      "hotSpot": false,
       "plants": [
-        {"name": "Cactus", "type": "Water"},
-        {"name": "Agave", "type": "Medicinal"}
-      ],
-      "radiationLevel": 5
+        {
+          "species": "Wakeflower",
+          "description": "It's warm.",
+          "nutrition": 15,
+          "sanityDrain": 10,
+          "memoryDrain": 5
+        }
+      ]
     },
     {
-      "name": "Swamp",
+      "name": "City Center",
       "explored": false,
+      "hotSpot": true,
       "plants": [
-        {"name": "Sundew", "type": "Carnivorous"}
-      ],
-      "radiationLevel": 3
+        {
+          "species": "Fasciated Daisy",
+          "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+          "nutrition": 10,
+          "sanityDrain": 5,
+          "memoryDrain": 5
+        }
+      ]
     },
     {
-      "name": "Forest",
+      "name": "Graveyard",
       "explored": false,
+      "hotSpot": false,
       "plants": [
-        {"name": "Fern", "type": "Common"}
-      ],
-      "radiationLevel": 1
+        {
+          "species": "Veined Tomato",
+          "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+          "nutrition": 20,
+          "sanityDrain": 15,
+          "memoryDrain": 20
+        }
+      ]
     },
     {
-      "name": "Mountains",
+      "name": "Burned Square",
       "explored": false,
-      "plants": [
-        {"name": "Moss", "type": "Common"}
-      ],
-      "radiationLevel": 2
+      "hotSpot": false,
+      "plants": []
     },
     {
-      "name": "Plains",
+      "name": "Public Library",
       "explored": false,
-      "plants": [
-        {"name": "Grass", "type": "Common"}
-      ],
-      "radiationLevel": 1
+      "hotSpot": false,
+      "plants": []
     }
   ],
-  "daysLeft": 6
+  "logbook": {
+    "loggedRegions": ["Downtown Alley"]
+  }
 }

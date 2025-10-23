@@ -93,15 +93,26 @@ public class Region implements Writable {
         return explored;
     }
 
-    @Override 
-    public JSONObject toJson() {
-        return null;
-    }
+   @Override
+   public JSONObject toJson() {
+       JSONObject json = new JSONObject();
+       json.put("name", name);
+       json.put("hotSpot", hotSpot);
+       json.put("explored", explored); 
+       json.put("plants", plantsToJson());
+       return json;
+   }
 
-    // EFFECTS: returns backpack contents as JSON array
-    private JSONArray plantsToJson() {
-        return null;
-    }
+
+   // EFFECTS: returns backpack contents as JSON array
+   private JSONArray plantsToJson() {
+       JSONArray jsonArray = new JSONArray();
+       for (Plant p : plants) {
+           jsonArray.put(p.toJson());
+       }
+       return jsonArray;
+   }
+
     
 
 }

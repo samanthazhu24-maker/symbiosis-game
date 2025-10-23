@@ -54,7 +54,7 @@ class JsonReaderTest extends JsonTest {
 
             // Check regions exist
             List<Region> regions = gm.getRegions();
-            assertEquals(5, regions.size()); // number of regions in your JSON
+            assertEquals(5, regions.size()); // number of regions in JSON
 
             // Check at least one region is explored
             boolean anyExplored = regions.stream().anyMatch(Region::isExplored);
@@ -66,7 +66,7 @@ class JsonReaderTest extends JsonTest {
             // Check logbook has logged regions
             assertTrue(gm.getLogbook().getLoggedRegions().size() > 0);
 
-            // Optional: verify that plants removed from regions match backpack items
+            // verify that plants removed from regions match backpack items
             for (Region r : gm.getRegions()) {
                 for (Plant p : r.getRegionPlants()) {
                     assertFalse(gm.getPlayer().getBackpackContents().contains(p));
