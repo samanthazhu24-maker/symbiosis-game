@@ -1,80 +1,92 @@
+package persistence;
 
-// // Modeled after the CPSC210 JsonSerializationDemo sample application
+import model.*;
+import org.junit.jupiter.api.Test;
 
-// package persistence;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
-// import model.GameManager;
-// import model.LogBook;
-// import model.Plant;
-// import model.Player;
-// import model.Region;
-// import persistence.JsonReader;
+import static org.junit.jupiter.api.Assertions.*;
 
-// import org.junit.jupiter.api.Test;
+class JsonWriterTest {
 
-// import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
+    @Test
+    void testWriterInvalidFile() {
+        try {
+            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
+            writer.open();
+            fail("IOException expected");
+        } catch (IOException e) {
+            // expected
+        }
+    }
 
-// import java.io.IOException;
-// import java.util.List;
 
-// import static org.junit.jupiter.api.Assertions.*;
+    @Test
+    void testWriterEmptyGameManager() {
+        try {
+            Player player = new Player();
+            GameManager gm = new GameManager(player, new ArrayList<>(), 10);
 
-// @ExcludeFromJacocoGeneratedReport
-// class JsonWriterTest extends JsonTest {
-//     //NOTE TO CPSC 210 STUDENTS: the strategy in designing tests for the JsonWriter is to
-//     //write data to a file and then use the reader to read it back in and check that we
-//     //read in a copy of what was written out.
+            JsonWriter writer = new JsonWriter("./data/testWriterEmptyGameManager.json");
+            writer.open();
+            writer.write(gm);
+            writer.close();
 
-//     @Test
-//     void testWriterInvalidFile() {
-//         try {
-//             JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
-//             writer.open();
-//             fail("IOException was expected");
-//         } catch (IOException e) {
-//             // pass
-//         }
-//     }
+            JsonReader reader = new JsonReader("./data/testWriterEmptyGameManager.json");
+            GameManager loadedGm = reader.read();
 
-//     @Test
-//     void testWriterEmptyWorkroom() {
-//         try {
-//             WorkRoom wr = new WorkRoom("My work room");
-//             JsonWriter writer = new JsonWriter("./data/testWriterEmptyWorkroom.json");
-//             writer.open();
-//             writer.write(wr);
-//             writer.close();
+            assertEquals(100, loadedGm.getPlayer().getNourishment());
+            assertEquals(100, loadedGm.getPlayer().getSanity());
+            assertEquals(100, loadedGm.getPlayer().getMemoryLevel());
 
-//             JsonReader reader = new JsonReader("./data/testWriterEmptyWorkroom.json");
-//             wr = reader.read();
-//             assertEquals("My work room", wr.getName());
-//             assertEquals(0, wr.numThingies());
-//         } catch (IOException e) {
-//             fail("Exception should not have been thrown");
-//         }
-//     }
+            assertEquals(0, loadedGm.getRegions().size());
+            assertEquals(0, loadedGm.getLogbook().getLoggedRegions().size());
+            assertEquals(10, loadedGm.getDaysLeft());
 
-//     @Test
-//     void testWriterGeneralWorkroom() {
-//         try {
-//             WorkRoom wr = new WorkRoom("My work room");
-//             wr.addThingy(new Thingy("saw", Category.METALWORK));
-//             wr.addThingy(new Thingy("needle", Category.STITCHING));
-//             JsonWriter writer = new JsonWriter("./data/testWriterGeneralWorkroom.json");
-//             writer.open();
-//             writer.write(wr);
-//             writer.close();
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
 
-//             JsonReader reader = new JsonReader("./data/testWriterGeneralWorkroom.json");
-//             wr = reader.read();
-//             assertEquals("My work room", wr.getName());
-//             List<Thingy> thingies = wr.getThingies();
-//             assertEquals(2, thingies.size());
-//             checkThingy("saw", Category.METALWORK, thingies.get(0));
-//             checkThingy("needle", Category.STITCHING, thingies.get(1));
+    @Test
+    void testWriterGeneralGameManager() {
+        try {
+            Player player = new Player();
+            player.setNourishment(80);
+            player.setSanity(90);
+            player.setMemoryLevel(95);
 
-//         } catch (IOException e) {
-//             fail("Exception should not have been thrown");
-//         }
-//     }
-// }
+            List<Region> regions = new ArrayList<>();
+            Region r1 =  Region.REGION_DATABASE.get(0);
+            r1.markExplored();
+            regions.add(r1);
+
+            GameManager gm = new GameManager(player, regions, 5);
+            gm.getPlayer().addPlant(new Plant("Aloe Vera", "Medicinal", 10, 0, 0));
+            gm.getLogbook().addRegion(r1);
+
+            JsonWriter writer = new JsonWriter("./data/testWriterGeneralGameManager.json");
+            writer.open();
+            writer.write(gm);
+            writer.close();
+
+            JsonReader reader = new JsonReader("./data/testWriterGeneralGameManager.json");
+            GameManager loadedGm = reader.read();
+
+            assertEquals(80, loadedGm.getPlayer().getNourishment());
+            assertEquals(90, loadedGm.getPlayer().getSanity());
+            assertEquals(95, loadedGm.getPlayer().getMemoryLevel());
+
+            assertEquals(1, loadedGm.getRegions().size());
+            assertEquals(1, loadedGm.getPlayer().getBackpackContents().size());
+            assertEquals("Aloe Vera", loadedGm.getPlayer().getBackpackContents().get(0).getSpecies());
+            assertEquals(1, loadedGm.getLogbook().getLoggedRegions().size());
+            assertEquals("Downtown Alley", loadedGm.getLogbook().getLoggedRegions().get(0).getName());
+
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
+}

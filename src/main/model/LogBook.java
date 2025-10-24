@@ -48,22 +48,15 @@ public class LogBook implements Writable {
         return loggedRegions;
     }
 
-   @Override
-   public JSONObject toJson() {
-       JSONObject json = new JSONObject();
-       json.put("loggedRegions", regionsToJson());
-       return json;
-   }
-
-
-   // EFFECTS: returns logged regions as a JSON array
-   private JSONArray regionsToJson() {
-       JSONArray jsonArray = new JSONArray();
-      
-       for (Region r : loggedRegions) {
-           jsonArray.put(r.toJson());
-       }
-       return jsonArray;
-   }
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray regionsArray = new JSONArray();
+        for (Region region : loggedRegions) {
+            regionsArray.put(region.getName()); // ONLY PUT THE NAME, not full object
+        }
+        json.put("loggedRegions", regionsArray);
+        return json;
+    }
 
 }

@@ -1,0 +1,11 @@
+{
+    "regions": [],
+    "logbook": {"loggedRegions": []},
+    "daysLeft": 10,
+    "player": {
+        "memory": 100,
+        "backpack": [],
+        "sanity": 100,
+        "nourishment": 100
+    }
+}

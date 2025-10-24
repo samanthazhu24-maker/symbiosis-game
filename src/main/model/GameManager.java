@@ -81,22 +81,22 @@ public class GameManager implements Writable {
 
     @Override
     public JSONObject toJson() {
-       JSONObject json = new JSONObject();
-       json.put("daysLeft", daysLeft);
-       json.put("player", player.toJson());
-       json.put("logbook", logbook.toJson());
-       json.put("regions", regionsToJson());
-       return json;
+        JSONObject json = new JSONObject();
+        json.put("daysLeft", daysLeft);
+        json.put("player", player.toJson());
+        json.put("logbook", logbook.toJson());
+        json.put("regions", regionsToJson());
+        return json;
     }
 
     // EFFECTS: returns the regions in this game manager as a JSON array
     private JSONArray regionsToJson() {
-       JSONArray jsonArray = new JSONArray();
-      
-       for (Region r : regions) {
-           jsonArray.put(r.toJson());
-       }
-       return jsonArray;
+        JSONArray jsonArray = new JSONArray();
+        
+        for (Region r : regions) {
+            jsonArray.put(r.toJson());
+        }
+        return jsonArray;
     }
 
 }

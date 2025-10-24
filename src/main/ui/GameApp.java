@@ -1,6 +1,11 @@
 package ui;
 
-import model.*; 
+import model.*;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.*;
 
 public class GameApp {
@@ -9,7 +14,7 @@ public class GameApp {
     private GameManager game;
     
     // EFFECTS: constructs a new GameApp object new GameManager and scanner
-    public GameApp() {
+    public GameApp() throws FileNotFoundException {
         Player player = new Player();
         player.setNourishment(10);
         this.game = new GameManager(player, Region.REGION_DATABASE, 10);
@@ -68,9 +73,13 @@ public class GameApp {
             doViewLogbook();
         } else if (cmd.equals("pack")) {
             doViewBackpack();
+        } else if (cmd.equals("save")) {
+            saveGame();
+        } else if (cmd.equals("load")) {
+            loadGame();
         }
-
     }
+
 
     // EFFECTS: prints menu options 
     private void displayMenu() {        
@@ -79,6 +88,8 @@ public class GameApp {
         System.out.println("\tstats -> check your stats");
         System.out.println("\tlog -> view Logbook");
         System.out.println("\tpack -> view Backpack");
+        System.out.println("\tsave -> save game");
+        System.out.println("\tload -> load game");
         System.out.println("\tq -> quit");
     }
 
@@ -205,6 +216,28 @@ public class GameApp {
     private void printStats() {
         System.out.println("\tNourishment: " + game.getPlayer().getNourishment());
         System.out.println("\tSanity: " + game.getPlayer().getSanity());
+    }
+
+    private void saveGame() {
+        try {
+            JsonWriter writer = new JsonWriter("./data/game.json");
+            writer.open();
+            writer.write(game);
+            writer.close();
+            System.out.println("Game saved successfully!");
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to save game: file not found");
+        }
+    }
+
+    private void loadGame() {
+        try {
+            JsonReader reader = new JsonReader("./data/game.json");
+            game = reader.read();
+            System.out.println("Game loaded successfully!");
+        } catch (IOException e) {
+            System.out.println("Unable to load game: file not found or corrupted");
+        }
     }
  
 }

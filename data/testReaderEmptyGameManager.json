@@ -1,13 +1,13 @@
 {
+  "daysLeft": 10,
   "player": {
-    "health": 100,
-    "energy": 100,
-    "hydration": 100,
+    "nourishment": 100,
+    "sanity": 100,
+    "memory": 100,
     "backpack": []
   },
+  "regions": [],
   "logbook": {
     "loggedRegions": []
-  },
-  "regions": [],
-  "daysLeft": 10
+  }
 }
