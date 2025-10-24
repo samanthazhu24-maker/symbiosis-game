@@ -1,14 +1,14 @@
 {
     "regions": [{
         "hotSpot": false,
-        "explored": true,
+        "explored": false,
         "plants": [
             {
-                "nutrition": 10,
-                "memoryDrain": 10,
-                "species": "Dermafruit",
-                "description": "Berries with tiny, wriggling pores.",
-                "sanityDrain": 10
+                "nutrition": 15,
+                "memoryDrain": 0,
+                "species": "Sunflower",
+                "description": "Bright and edible!",
+                "sanityDrain": 0
             },
             {
                 "nutrition": 15,
@@ -16,13 +16,6 @@
                 "species": "Wakeflower",
                 "description": "It's warm.",
                 "sanityDrain": 10
-            },
-            {
-                "nutrition": 20,
-                "memoryDrain": 20,
-                "species": "Veined Tomato",
-                "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                "sanityDrain": 15
             }
         ],
         "name": "Downtown Alley"

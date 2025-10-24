@@ -61,27 +61,6 @@ public class JsonReader {
         return gm; 
     }
 
-    // // MODIFIES: gm
-    // // EFFECTS: parses Player from JSON object and adds them to GameManager
-    // private void addPlayer(GameManager gm, JSONObject jsonObject) {
-    //     Player player = gm.getPlayer();
-    //     player.setNourishment(jsonObject.getInt("nourishment"));
-    //     player.setSanity(jsonObject.getInt("sanity"));
-    //     player.setMemoryLevel(jsonObject.getInt("memory"));
-
-    //     JSONArray backpackArray = jsonObject.getJSONArray("backpack");
-    //     for (Object obj : backpackArray) {
-    //         JSONObject plantJson = (JSONObject) obj;
-    //         String species = plantJson.getString("species");
-    //         String description = plantJson.getString("description");
-    //         int nutrition = plantJson.getInt("nutrition");
-    //         int sanityDrain = plantJson.getInt("sanityDrain");
-    //         int memoryDrain = plantJson.getInt("memoryDrain");
-    //         Plant p = new Plant(species, description, nutrition, sanityDrain, memoryDrain);
-    //         player.addPlant(p);
-    //     }
-    // }
-
     // MODIFIES: gm
     // EFFECTS: parses Player from JSON object and adds them to GameManager
     private void addPlayer(GameManager gm, JSONObject jsonObject) {
@@ -136,13 +115,6 @@ public class JsonReader {
 
             // add plants directly from JSON
             JSONArray plantsArray = jsonRegion.getJSONArray("plants");
-
-            // for (Object plantObj : plantsArray) {
-            //     JSONObject plantJson = (JSONObject) plantObj;
-            //     String species = plantJson.getString("species");
-            //     Plant p = new Plant(species, "", 0, 0, 0); // minimal Plant object
-            //     region.getRegionPlants().add(p);
-            // } !!! DELETE LATER
 
             for (Object plantObj : plantsArray) {
                 JSONObject plantJson = (JSONObject) plantObj;
