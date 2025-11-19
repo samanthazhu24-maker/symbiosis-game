@@ -12,10 +12,24 @@
                     "sanityDrain": 10
                 },
                 {
+                    "nutrition": 30,
+                    "memoryDrain": 0,
+                    "species": "Potato Plant",
+                    "description": "Delicious and Hearty.",
+                    "sanityDrain": 0
+                },
+                {
                     "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
+                    "memoryDrain": 5,
+                    "species": "Fasciated Daisy",
+                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+                    "sanityDrain": 5
+                },
+                {
+                    "nutrition": 15,
+                    "memoryDrain": 5,
+                    "species": "Wakeflower",
+                    "description": "It's warm.",
                     "sanityDrain": 10
                 },
                 {
@@ -24,20 +38,32 @@
                     "species": "Potato Plant",
                     "description": "Delicious and Hearty.",
                     "sanityDrain": 0
-                },
+                }
+            ],
+            "name": "Downtown Alley"
+        },
+        {
+            "hotSpot": false,
+            "explored": false,
+            "plants": [{
+                "nutrition": 30,
+                "memoryDrain": 0,
+                "species": "Potato Plant",
+                "description": "Delicious and Hearty.",
+                "sanityDrain": 0
+            }],
+            "name": "City Center"
+        },
+        {
+            "hotSpot": true,
+            "explored": false,
+            "plants": [
                 {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
+                    "nutrition": 20,
+                    "memoryDrain": 20,
+                    "species": "Veined Tomato",
+                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                    "sanityDrain": 15
                 },
                 {
                     "nutrition": 20,
@@ -47,6 +73,20 @@
                     "sanityDrain": 15
                 },
                 {
+                    "nutrition": 15,
+                    "memoryDrain": 5,
+                    "species": "Wakeflower",
+                    "description": "It's warm.",
+                    "sanityDrain": 10
+                },
+                {
+                    "nutrition": 15,
+                    "memoryDrain": 0,
+                    "species": "Sunflower",
+                    "description": "Bright and edible!",
+                    "sanityDrain": 0
+                },
+                {
                     "nutrition": 10,
                     "memoryDrain": 10,
                     "species": "Dermafruit",
@@ -54,7 +94,35 @@
                     "sanityDrain": 10
                 }
             ],
-            "name": "Downtown Alley"
+            "name": "Graveyard"
+        },
+        {
+            "hotSpot": true,
+            "explored": false,
+            "plants": [
+                {
+                    "nutrition": 10,
+                    "memoryDrain": 5,
+                    "species": "Fasciated Daisy",
+                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+                    "sanityDrain": 5
+                },
+                {
+                    "nutrition": 10,
+                    "memoryDrain": 10,
+                    "species": "Dermafruit",
+                    "description": "Berries with tiny, wriggling pores.",
+                    "sanityDrain": 10
+                },
+                {
+                    "nutrition": 10,
+                    "memoryDrain": 10,
+                    "species": "Dermafruit",
+                    "description": "Berries with tiny, wriggling pores.",
+                    "sanityDrain": 10
+                }
+            ],
+            "name": "Burned Square"
         },
         {
             "hotSpot": true,
@@ -68,193 +136,11 @@
                     "sanityDrain": 10
                 },
                 {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
                     "nutrition": 30,
                     "memoryDrain": 0,
                     "species": "Potato Plant",
                     "description": "Delicious and Hearty.",
                     "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 5,
-                    "species": "Fasciated Daisy",
-                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
-                    "sanityDrain": 5
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                }
-            ],
-            "name": "City Center"
-        },
-        {
-            "hotSpot": false,
-            "explored": false,
-            "plants": [
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                }
-            ],
-            "name": "Graveyard"
-        },
-        {
-            "hotSpot": false,
-            "explored": false,
-            "plants": [
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 5,
-                    "species": "Fasciated Daisy",
-                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
-                    "sanityDrain": 5
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 5,
-                    "species": "Fasciated Daisy",
-                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
-                    "sanityDrain": 5
-                }
-            ],
-            "name": "Burned Square"
-        },
-        {
-            "hotSpot": false,
-            "explored": false,
-            "plants": [
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 5,
-                    "species": "Fasciated Daisy",
-                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
-                    "sanityDrain": 5
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 5,
-                    "species": "Fasciated Daisy",
-                    "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
-                    "sanityDrain": 5
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
                 }
             ],
             "name": "Public Library"
@@ -264,10 +150,10 @@
             "explored": false,
             "plants": [
                 {
-                    "nutrition": 30,
+                    "nutrition": 15,
                     "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
+                    "species": "Sunflower",
+                    "description": "Bright and edible!",
                     "sanityDrain": 0
                 },
                 {
@@ -276,83 +162,20 @@
                     "species": "Potato Plant",
                     "description": "Delicious and Hearty.",
                     "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
-                    "sanityDrain": 10
                 }
             ],
             "name": "Homeless Shelter"
         },
         {
-            "hotSpot": false,
+            "hotSpot": true,
             "explored": false,
             "plants": [
                 {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
+                    "nutrition": 20,
+                    "memoryDrain": 20,
+                    "species": "Veined Tomato",
+                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                    "sanityDrain": 15
                 },
                 {
                     "nutrition": 15,
@@ -369,25 +192,11 @@
             "explored": false,
             "plants": [
                 {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
+                    "nutrition": 20,
+                    "memoryDrain": 20,
+                    "species": "Veined Tomato",
+                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                    "sanityDrain": 15
                 },
                 {
                     "nutrition": 10,
@@ -404,18 +213,11 @@
             "explored": false,
             "plants": [
                 {
-                    "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
+                    "nutrition": 30,
+                    "memoryDrain": 0,
+                    "species": "Potato Plant",
+                    "description": "Delicious and Hearty.",
+                    "sanityDrain": 0
                 },
                 {
                     "nutrition": 10,
@@ -425,13 +227,6 @@
                     "sanityDrain": 5
                 },
                 {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
                     "nutrition": 15,
                     "memoryDrain": 5,
                     "species": "Wakeflower",
@@ -439,125 +234,37 @@
                     "sanityDrain": 10
                 },
                 {
-                    "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
-                    "sanityDrain": 10
+                    "nutrition": 15,
+                    "memoryDrain": 0,
+                    "species": "Sunflower",
+                    "description": "Bright and edible!",
+                    "sanityDrain": 0
                 }
             ],
             "name": "Overcooked Lake"
         },
         {
-            "hotSpot": true,
+            "hotSpot": false,
             "explored": false,
-            "plants": [
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 10,
-                    "memoryDrain": 10,
-                    "species": "Dermafruit",
-                    "description": "Berries with tiny, wriggling pores.",
-                    "sanityDrain": 10
-                }
-            ],
+            "plants": [{
+                "nutrition": 10,
+                "memoryDrain": 5,
+                "species": "Fasciated Daisy",
+                "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+                "sanityDrain": 5
+            }],
             "name": "Peace Memorial Museam"
         },
         {
-            "hotSpot": true,
+            "hotSpot": false,
             "explored": false,
-            "plants": [
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 0,
-                    "species": "Sunflower",
-                    "description": "Bright and edible!",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                },
-                {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
-                    "nutrition": 15,
-                    "memoryDrain": 5,
-                    "species": "Wakeflower",
-                    "description": "It's warm.",
-                    "sanityDrain": 10
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
-                }
-            ],
+            "plants": [{
+                "nutrition": 10,
+                "memoryDrain": 10,
+                "species": "Dermafruit",
+                "description": "Berries with tiny, wriggling pores.",
+                "sanityDrain": 10
+            }],
             "name": "Chinatown"
         },
         {
@@ -572,13 +279,6 @@
                     "sanityDrain": 10
                 },
                 {
-                    "nutrition": 20,
-                    "memoryDrain": 20,
-                    "species": "Veined Tomato",
-                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
-                    "sanityDrain": 15
-                },
-                {
                     "nutrition": 15,
                     "memoryDrain": 0,
                     "species": "Sunflower",
@@ -586,11 +286,11 @@
                     "sanityDrain": 0
                 },
                 {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
+                    "nutrition": 20,
+                    "memoryDrain": 20,
+                    "species": "Veined Tomato",
+                    "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                    "sanityDrain": 15
                 },
                 {
                     "nutrition": 10,
@@ -598,30 +298,32 @@
                     "species": "Dermafruit",
                     "description": "Berries with tiny, wriggling pores.",
                     "sanityDrain": 10
-                },
-                {
-                    "nutrition": 30,
-                    "memoryDrain": 0,
-                    "species": "Potato Plant",
-                    "description": "Delicious and Hearty.",
-                    "sanityDrain": 0
                 }
             ],
             "name": "Charred Café street"
         }
     ],
-    "logbook": {"loggedRegions": ["City Center"]},
+    "logbook": {"loggedRegions": []},
     "daysLeft": 10,
     "player": {
-        "memory": 90,
-        "backpack": [{
-            "nutrition": 15,
-            "memoryDrain": 0,
-            "species": "Sunflower",
-            "description": "Bright and edible!",
-            "sanityDrain": 0
-        }],
-        "sanity": 90,
-        "nourishment": 20
+        "memory": 80,
+        "backpack": [
+            {
+                "nutrition": 10,
+                "memoryDrain": 5,
+                "species": "Fasciated Daisy",
+                "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+                "sanityDrain": 5
+            },
+            {
+                "nutrition": 10,
+                "memoryDrain": 10,
+                "species": "Dermafruit",
+                "description": "Berries with tiny, wriggling pores.",
+                "sanityDrain": 10
+            }
+        ],
+        "sanity": 85,
+        "nourishment": 60
     }
 }
