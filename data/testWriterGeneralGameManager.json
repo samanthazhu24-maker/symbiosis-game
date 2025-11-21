@@ -1,6 +1,6 @@
 {
     "regions": [{
-        "hotSpot": false,
+        "hotSpot": true,
         "explored": false,
         "plants": [
             {
@@ -11,11 +11,32 @@
                 "sanityDrain": 0
             },
             {
+                "nutrition": 10,
+                "memoryDrain": 5,
+                "species": "Fasciated Daisy",
+                "description": "Looking at it makes your intestines hurt, but at least it smells fine.",
+                "sanityDrain": 5
+            },
+            {
                 "nutrition": 15,
                 "memoryDrain": 5,
                 "species": "Wakeflower",
                 "description": "It's warm.",
                 "sanityDrain": 10
+            },
+            {
+                "nutrition": 20,
+                "memoryDrain": 20,
+                "species": "Veined Tomato",
+                "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                "sanityDrain": 15
+            },
+            {
+                "nutrition": 20,
+                "memoryDrain": 20,
+                "species": "Veined Tomato",
+                "description": "Its stalks pulsate with a strange red liquid. Smells like pennies.",
+                "sanityDrain": 15
             }
         ],
         "name": "Downtown Alley"

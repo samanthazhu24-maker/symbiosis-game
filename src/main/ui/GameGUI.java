@@ -20,9 +20,13 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.File;
+import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 
+@ExcludeFromJacocoGeneratedReport
 public class GameGUI extends JFrame implements ActionListener {
     private GameManager game;
+    private JButton backButton;
 
     // EFFECTS: constructs the main game GUI window and initializes game state
     public GameGUI() {
@@ -33,6 +37,7 @@ public class GameGUI extends JFrame implements ActionListener {
         Player player = new Player();
         player.setNourishment(10);
         this.game = new GameManager(player, Region.REGION_DATABASE, 10);
+        this.backButton = createStyledButton("Back to Menu", "backToMenu");
 
         showTitleScreen();
         pack();
@@ -48,9 +53,7 @@ public class GameGUI extends JFrame implements ActionListener {
         JLabel title = new JLabel("SYMBIOSIS", SwingConstants.CENTER);
         title.setFont(new Font("Serif", Font.BOLD, 48));
         
-        JButton startButton = new JButton("start");
-        startButton.addActionListener(this); // Use 'this' as listener
-        startButton.setActionCommand("start"); // Identify which button
+        JButton startButton = createStyledButton("start","start");
         
         setLayout(new BorderLayout());
         add(title, BorderLayout.CENTER);
@@ -64,19 +67,19 @@ public class GameGUI extends JFrame implements ActionListener {
     // EFFECTS: handles button click events
     @Override
     public void actionPerformed(ActionEvent e) {
-        if ("start".equals(e.getActionCommand())){
+        if ("start".equals(e.getActionCommand())) {
             showMainGame();
-        } else if ("next".equals(e.getActionCommand())){
+        } else if ("next".equals(e.getActionCommand())) {
             showMainMenu();
-        } else if ("stats".equals(e.getActionCommand())){
+        } else if ("stats".equals(e.getActionCommand())) {
             showStats();
-        } else if ("backToMenu".equals(e.getActionCommand())){
+        } else if ("backToMenu".equals(e.getActionCommand())) {
             showMainMenu();
-        } else if ("backpack".equals(e.getActionCommand())){
+        } else if ("backpack".equals(e.getActionCommand())) {
             showBackpack();
-        } else if ("regions".equals(e.getActionCommand())){
+        } else if ("regions".equals(e.getActionCommand())) {
             showRegions();
-        } else if ("logbook".equals(e.getActionCommand())){
+        } else if ("logbook".equals(e.getActionCommand())) {
             showLogbook();
         } else if ("save".equals(e.getActionCommand())) {
             saveGame();
@@ -176,7 +179,7 @@ public class GameGUI extends JFrame implements ActionListener {
             showBackpack();
         }
     }
-    
+
     // MODIFIES: this
     // EFFECTS: shows plant details with eat option
     public void showBackpackPlantView(Plant plant) {
@@ -185,20 +188,12 @@ public class GameGUI extends JFrame implements ActionListener {
         JPanel plantPanel = new JPanel(new BorderLayout());
         
         JTextArea plantInfo = new JTextArea();
-        plantInfo.setText("Plant: " + plant.getSpecies() + "\n\n" +
-                        "Description: " + plant.getDescription() + "\n\n" +
-                        "Nutrition: " + plant.getNutrition() + "\n" +
-                        "Sanity Drain: " + plant.getSanityDrain() + "\n" +
-                        "Memory Drain: " + plant.getMemoryDrain());
+        plantInfo.setText(getPlantInfoText(plant));
         plantInfo.setEditable(false);
         
-        JButton eatButton = new JButton("Eat Plant");
-        eatButton.setActionCommand("eat_" + plant.getSpecies());
-        eatButton.addActionListener(this);
+        JButton eatButton = createStyledButton("Eat Plant", "eat_" + plant.getSpecies());
         
-        JButton backButton = new JButton("Back to Backpack");
-        backButton.setActionCommand("backToBackpack");
-        backButton.addActionListener(this);
+        JButton backButton = createStyledButton("Back to Backpack", "backToBackpack");
         
         JPanel actionPanel = new JPanel(new GridLayout(1, 2));
         actionPanel.add(eatButton);
@@ -206,8 +201,11 @@ public class GameGUI extends JFrame implements ActionListener {
         
         plantPanel.add(new JScrollPane(plantInfo), BorderLayout.CENTER);
         plantPanel.add(actionPanel, BorderLayout.SOUTH);
-        
-        add(plantPanel);
+
+        JPanel backgroundPanel = createBackgroundPanel();
+        backgroundPanel.add(plantPanel, BorderLayout.CENTER);
+            
+        add(backgroundPanel); // <-- Add the background wrapper instead of plantPanel
         revalidate();
         repaint();
     }
@@ -217,24 +215,22 @@ public class GameGUI extends JFrame implements ActionListener {
         getContentPane().removeAll();
         
         JTextArea introText = new JTextArea();
-        introText.setText("--------------------------------------------------\n" +
-                        "           🌿 Symbiosis🌿\n" +
-                        "--------------------------------------------------\n" +
-                        "Good Morning! You found yourself in an abandoned city, post nuclear apocalypse.\n" +
-                        "You have 10 days before radiation poisoning kills you.\n" 
-                        + "Side note: this site reads strongly of plutonium‑239. And it has a half life of 24,110 years.\n" 
-                        + "So, your mission: Explore the city and log radiation hotspots to warn future \n" +
-                        "generations to never enter those areas.\n" +
-                        "Eat plants to stay alive — but these plants have been severly mutated from radiation.\n" +
-                        "Some plants will also eat parts of your sanity..? Good luck and stay sane!\n" +
-                        "--------------------------------------------------");
+        introText.setText("--------------------------------------------------\n" 
+                + "           🌿 Symbiosis🌿\n" 
+                + "--------------------------------------------------\n" 
+                + "Good Morning! You found yourself in an abandoned city, post nuclear apocalypse.\n" 
+                + "You have 10 days before radiation poisoning kills you.\n" 
+                + "Side note: this site reads strongly of plutonium‑239. And it has a half life of 24,110 years.\n" 
+                + "So, your mission: Explore the city and log radiation hotspots to warn future \n" 
+                + "generations to never enter those areas.\n" 
+                + "Eat plants to stay alive — but these plants have been severly mutated from radiation.\n" 
+                + "Some plants will also eat parts of your sanity..? Good luck and stay sane!\n" 
+                + "--------------------------------------------------");
         introText.setEditable(false);
         introText.setBackground(getBackground()); // Match window background
         
         // Create Next button
-        JButton nextButton = new JButton("Next");
-        nextButton.setActionCommand("next");
-        nextButton.addActionListener(this);
+        JButton nextButton = createStyledButton("Next", "next");
         
         // Layout: intro text on top, button below
         setLayout(new BorderLayout());
@@ -252,29 +248,12 @@ public class GameGUI extends JFrame implements ActionListener {
         JPanel menuPanel = new JPanel(new GridLayout(0, 1)); // Vertical button layout
         
         // Create buttons for each menu option
-        JButton regionsButton = new JButton("Explore Regions");
-        regionsButton.setActionCommand("regions");
-        regionsButton.addActionListener(this);
-        
-        JButton statsButton = new JButton("Check Stats");
-        statsButton.setActionCommand("stats");
-        statsButton.addActionListener(this);
-        
-        JButton logbookButton = new JButton("Open Logbook");
-        logbookButton.setActionCommand("logbook");
-        logbookButton.addActionListener(this);
-        
-        JButton backpackButton = new JButton("Open Backpack");
-        backpackButton.setActionCommand("backpack");
-        backpackButton.addActionListener(this);
-        
-        JButton saveButton = new JButton("Save Game");
-        saveButton.setActionCommand("save");
-        saveButton.addActionListener(this);
-        
-        JButton loadButton = new JButton("Load Game");
-        loadButton.setActionCommand("load");
-        loadButton.addActionListener(this);
+        JButton regionsButton = createStyledButton("Explore Regions","regions");
+        JButton statsButton = createStyledButton("Check Stats", "stats");
+        JButton logbookButton = createStyledButton("Open Logbook", "logbook");    
+        JButton backpackButton =  createStyledButton("Open Backpack", "backpack");
+        JButton saveButton = createStyledButton("Save Game", "save"); 
+        JButton loadButton = createStyledButton("Load Game", "load");
         
         // Add all buttons to panel
         menuPanel.add(regionsButton);
@@ -298,16 +277,12 @@ public class GameGUI extends JFrame implements ActionListener {
     
         Player player = game.getPlayer();
         JTextArea statsText = new JTextArea();
-        statsText.setText("Your Stats:\n" +
-            "Nourishment: " + player.getNourishment() + "\n" +
-            "Sanity: " + player.getSanity() + "\n" +
-            "Memory: " + player.getMemoryLevel() + "\n" +
-            "Days Left: " + game.getDaysLeft());
+        statsText.setText("Your Stats:\n" 
+                + "Nourishment: " + player.getNourishment() + "\n" 
+                + "Sanity: " + player.getSanity() + "\n" 
+                + "Memory: " + player.getMemoryLevel() + "\n" 
+                + "Days Left: " + game.getDaysLeft());
         statsText.setEditable(false);
-        
-        JButton backButton = new JButton("Back to Menu");
-        backButton.setActionCommand("backToMenu");
-        backButton.addActionListener(this);
         
         setLayout(new BorderLayout());
         add(statsText, BorderLayout.CENTER);
@@ -317,34 +292,50 @@ public class GameGUI extends JFrame implements ActionListener {
         repaint();
     }
 
-    // MODIFIES: this
-    // EFFECTS: displays backpack contents as clickable buttons
     public void showBackpack() {
+
         getContentPane().removeAll();
+
+        JPanel mainPanel = new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                String path = "/Users/samantha/Documents/CPSC210/ProjectStarter/Art/SymbBackground.png";
+                ImageIcon background = new ImageIcon(path);
+                g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
+            }
+        };
         
-        JPanel backpackPanel = new JPanel(new BorderLayout());
+        // Title
+        JLabel title = new JLabel("Your Backpack", SwingConstants.CENTER);
+        title.setFont(new Font("Serif", Font.BOLD, 24));
+        title.setForeground(Color.WHITE);
+        mainPanel.add(title, BorderLayout.NORTH);
         
-        // Plant buttons instead of text list
-        JPanel plantsPanel = new JPanel(new GridLayout(0, 1));
-        plantsPanel.setBorder(BorderFactory.createTitledBorder("Your Backpack:"));
+        // Center panel with grid layout - 2 columns max
+        JPanel centerPanel = new JPanel(new GridLayout(0, 2, 15, 15));
+        centerPanel.setOpaque(false);
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(85, 145, 85, 110));
+        
         for (Plant p : game.getPlayer().getBackpackContents()) {
-            JButton plantButton = new JButton(p.getSpecies());
-            plantButton.setActionCommand("viewBackpackPlant_" + p.getSpecies());
-            plantButton.addActionListener(this);
-            plantsPanel.add(plantButton);
+            JButton btn = createStyledButton(p.getSpecies(), "viewBackpackPlant_" + p.getSpecies());
+            btn.setPreferredSize(new Dimension(150, 25));
+ 
+            // Wrap button to prevent stretching
+            JPanel buttonWrapper = new JPanel(new FlowLayout());
+            buttonWrapper.setOpaque(false);
+            buttonWrapper.add(btn);
+            centerPanel.add(buttonWrapper);
         }
         
-        backpackPanel.add(new JScrollPane(plantsPanel), BorderLayout.CENTER);
+        JScrollPane scroll = new JScrollPane(centerPanel);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        mainPanel.add(scroll, BorderLayout.CENTER);
+        mainPanel.add(backButton, BorderLayout.SOUTH);
         
-        JButton backButton = new JButton("Back to Menu");  
-        backButton.setActionCommand("backToMenu");        
-        backButton.addActionListener(this);             
-        
-        backpackPanel.add(backButton, BorderLayout.SOUTH); 
-        
-        setLayout(new BorderLayout());
-        add(backpackPanel, BorderLayout.CENTER);
-        
+        setContentPane(mainPanel);
         revalidate();
         repaint();
     }
@@ -358,15 +349,9 @@ public class GameGUI extends JFrame implements ActionListener {
         
         // Create a button for each region
         for (Region r : game.getRegions()) {
-            JButton regionButton = new JButton(r.getName());
-            regionButton.setActionCommand("explore_" + r.getName());
-            regionButton.addActionListener(this);
+            JButton regionButton = createStyledButton(r.getName(), "explore_" + r.getName());
             regionsPanel.add(regionButton);
         }
-        
-        JButton backButton = new JButton("Back to Menu");
-        backButton.setActionCommand("backToMenu");
-        backButton.addActionListener(this);
         
         setLayout(new BorderLayout());
         add(regionsPanel, BorderLayout.CENTER);
@@ -382,20 +367,18 @@ public class GameGUI extends JFrame implements ActionListener {
         getContentPane().removeAll();
         
         JPanel explorePanel = new JPanel(new BorderLayout());
-        
         // Region info  
         JTextArea regionInfo = new JTextArea();
-        regionInfo.setText("Exploring: " + region.getName() + "\n" +
-                        "Radiation Hotspot: " + region.isHotSpot() + "\n\n" +
-                        "Plants found: (Click to inspect)");
+        regionInfo.setText("Exploring: " + region.getName() + "\n" 
+                + "Radiation Hotspot: " + region.isHotSpot() + "\n\n" 
+                + "Plants found: (Click to inspect)");
         regionInfo.setEditable(false);
 
         // Plant buttons instead of text list
         JPanel plantPanel = new JPanel(new GridLayout(0, 1));
         for (Plant p : region.getRegionPlants()) {
-            JButton plantButton = new JButton(p.getSpecies());
-            plantButton.setActionCommand("viewPlant_" + region.getName() + "_" + p.getSpecies());
-            plantButton.addActionListener(this);
+            JButton plantButton = createStyledButton(p.getSpecies(),
+                    "viewPlant_" + region.getName() + "_" + p.getSpecies());
             plantPanel.add(plantButton);
         }
 
@@ -405,17 +388,9 @@ public class GameGUI extends JFrame implements ActionListener {
         // Action buttons
         JPanel actionPanel = new JPanel(new GridLayout(1, 2));
         
-        JButton logButton = new JButton("Add to Logbook");
-        logButton.setActionCommand("log_" + region.getName());
-        logButton.addActionListener(this);
-        
-        JButton backButton = new JButton("Back to Regions");
-        backButton.setActionCommand("backToRegions");
-        backButton.addActionListener(this);
-        
-        actionPanel.add(logButton);
-        actionPanel.add(backButton);
-        
+        actionPanel.add(createStyledButton("Add to logbook", "log_" + region.getName()));
+        actionPanel.add(createStyledButton("Back to Regions", "backToRegions"));
+
         explorePanel.add(new JScrollPane(regionInfo), BorderLayout.CENTER);
         explorePanel.add(actionPanel, BorderLayout.SOUTH);
         
@@ -438,27 +413,30 @@ public class GameGUI extends JFrame implements ActionListener {
         for (Region r : game.getLogbook().getLoggedRegions()) {
             JPanel entryPanel = new JPanel(new FlowLayout());
             entryPanel.add(new JLabel(r.getName()));
-            
-            JButton removeButton = new JButton("Remove");
-            removeButton.setActionCommand("remove_" + r.getName());
-            removeButton.addActionListener(this);
+            JButton removeButton = createStyledButton("Remove", "remove_" + r.getName());
             entryPanel.add(removeButton);
-            
             entriesPanel.add(entryPanel);
         }
-        
-        JButton backButton = new JButton("Back to Menu");
-        backButton.setActionCommand("backToMenu");
-        backButton.addActionListener(this);
-        
+
         logbookPanel.add(new JScrollPane(entriesPanel), BorderLayout.CENTER);
         logbookPanel.add(backButton, BorderLayout.SOUTH);
         
-        setLayout(new BorderLayout());
-        add(logbookPanel, BorderLayout.CENTER);
-        
+        // WRAP WITH BACKGROUND:
+        JPanel backgroundPanel = createBackgroundPanel();
+        backgroundPanel.add(logbookPanel, BorderLayout.CENTER);
+
+        add(backgroundPanel);
         revalidate();
         repaint();
+
+    }
+
+    private String getPlantInfoText(Plant plant) {
+        return "Plant: " + plant.getSpecies() + "\n\n" 
+                + "Description: " + plant.getDescription() + "\n\n" 
+                + "Nutrition: " + plant.getNutrition() + "\n" 
+                + "Sanity Drain: " + plant.getSanityDrain() + "\n" 
+                + "Memory Drain: " + plant.getMemoryDrain();
     }
 
     // EFFECTS: shows detailed plant view with collection option
@@ -468,20 +446,17 @@ public class GameGUI extends JFrame implements ActionListener {
         JPanel plantPanel = new JPanel(new BorderLayout());
         
         JTextArea plantInfo = new JTextArea();
-        plantInfo.setText(plant.getSpecies() + "\n\n" +
-                        plant.getDescription() + "\n\n" +
-                        "Nutrition: " + plant.getNutrition() + "\n" +
-                        "Sanity Drain: " + plant.getSanityDrain() + "\n" +
-                        "Memory Drain: " + plant.getMemoryDrain());
+        plantInfo.setText(plant.getSpecies() + "\n\n" 
+                + plant.getDescription() + "\n\n" 
+                + "Nutrition: " + plant.getNutrition() + "\n" 
+                + "Sanity Drain: " + plant.getSanityDrain() + "\n" 
+                + "Memory Drain: " + plant.getMemoryDrain());
         plantInfo.setEditable(false);
         
-        JButton collectButton = new JButton("Add to Backpack");
-        collectButton.setActionCommand("collect_" + region.getName() + "_" + plant.getSpecies());
-        collectButton.addActionListener(this);
+        JButton collectButton = createStyledButton("Add to Backpack", 
+                "collect_" + region.getName() + "_" + plant.getSpecies());
         
-        JButton backButton = new JButton("Back to Region");
-        backButton.setActionCommand("backToExplore_" + region.getName());
-        backButton.addActionListener(this);
+        JButton backButton = createStyledButton("Back to Region", "backToExplore_" + region.getName());
         
         JPanel actionPanel = new JPanel(new GridLayout(1, 2));
         actionPanel.add(collectButton);
@@ -493,6 +468,33 @@ public class GameGUI extends JFrame implements ActionListener {
         add(plantPanel);
         revalidate();
         repaint();
+    }
+
+
+    // MODIFIES: this
+    // EFFECTS: creates and returns a panel with the background image
+    private JPanel createBackgroundPanel() {
+        return new JPanel(new BorderLayout()) {
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                String path = "/Users/samantha/Documents/CPSC210/ProjectStarter/Art/SymbBackground.png";
+                ImageIcon background = new ImageIcon(path);
+                g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
+            }
+        };
+    }
+    
+    // MODIFIES: this
+    // EFFECTS: applies styling to a button buy changing the border and font
+    private JButton createStyledButton(String text, String actionCommand) {
+        JButton button = new JButton(text);
+        button.setActionCommand(actionCommand);
+        button.addActionListener(this);
+        button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 1));
+        button.setFocusPainted(false);
+        button.setFont(new Font("Courier New", Font.BOLD, 16));
+        return button;
     }
 
     // MODIFIES: this

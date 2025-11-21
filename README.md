@@ -29,3 +29,10 @@ replenish hunger, but will also eat the player's memories/emotions, making progr
 - As a user, I want to be able to load and open my previously saved game file 
 
 
+# Instructions for End User
+- You can view the panel that displays the Plants that have already been added to the Backpack by clicking the "Open Backpack" button on the main menu
+- You can generate the first required action related to the user story "adding multiple Plants to a Backpack" by exploring a region, clicking on any plant, and then clicking the "Add to Backpack" button
+- You can generate the second required action related to the user story "adding multiple Plants to a Backpack" by opening your backpack, clicking on any plant, and then clicking the "Eat Plant" button to consume it
+- You can locate my visual component by looking at the background image that appears on all game screens including the backpack, logbook, and plant view screens
+- You can save the state of my application by clicking the "Save Game" button on the main menu
+- You can reload the state of my application by clicking the "Load Game" button on the main menu
