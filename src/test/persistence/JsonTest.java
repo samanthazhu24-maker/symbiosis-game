@@ -9,8 +9,6 @@ import model.Region;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.util.List;
-
 public class JsonTest {
 
     protected void checkPlayer(int nourishment, int sanity, int memory, Player player) {

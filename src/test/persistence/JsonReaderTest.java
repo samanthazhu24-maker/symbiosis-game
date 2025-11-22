@@ -3,7 +3,6 @@
 package persistence;
 
 import model.*;
-import java.io.File;
 import org.junit.jupiter.api.Test;
 import ca.ubc.cs.ExcludeFromJacocoGeneratedReport;
 import java.io.IOException;
@@ -56,10 +55,6 @@ class JsonReaderTest extends JsonTest {
             // Check regions exist
             List<Region> regions = gm.getRegions();
             assertEquals(5, regions.size()); // number of regions in JSON
-
-            // // Check at least one region is explored
-            // boolean anyExplored = regions.stream().anyMatch(Region::isExplored);
-            // assertTrue(anyExplored);
 
             // Check player's backpack has items
             assertTrue(gm.getPlayer().getBackpackContents().size() > 0);
