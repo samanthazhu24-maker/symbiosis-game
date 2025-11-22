@@ -67,116 +67,185 @@ public class GameGUI extends JFrame implements ActionListener {
     // EFFECTS: handles button click events
     @Override
     public void actionPerformed(ActionEvent e) {
-        if ("start".equals(e.getActionCommand())) {
+        String command = e.getActionCommand();
+        
+        if (handleMenuCommands(command)) {
+            return;
+        }
+        handleGameplayCommands(command);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles menu navigation commands, returns true if command was handled
+    private boolean handleMenuCommands(String command) {
+        if ("start".equals(command)) {
             showMainGame();
-        } else if ("next".equals(e.getActionCommand())) {
+        } else if ("next".equals(command)) {
             showMainMenu();
-        } else if ("stats".equals(e.getActionCommand())) {
+        } else if ("stats".equals(command)) {
             showStats();
-        } else if ("backToMenu".equals(e.getActionCommand())) {
+        } else if ("backToMenu".equals(command)) {
             showMainMenu();
-        } else if ("backpack".equals(e.getActionCommand())) {
+        } else if ("backpack".equals(command) || "backToBackpack".equals(command)) {
             showBackpack();
-        } else if ("regions".equals(e.getActionCommand())) {
+        } else if ("regions".equals(command) || "backToRegions".equals(command)) {
             showRegions();
-        } else if ("logbook".equals(e.getActionCommand())) {
+        } else if ("logbook".equals(command)) {
             showLogbook();
-        } else if ("save".equals(e.getActionCommand())) {
+        } else if ("save".equals(command)) {
             saveGame();
-        } else if ("load".equals(e.getActionCommand())) {
+        } else if ("load".equals(command)) {
             loadGame();
-        } else if (e.getActionCommand().startsWith("explore_")) {
-            String regionName = e.getActionCommand().substring(8); // Remove "explore_"
-            for (Region r : game.getRegions()) {
-                if (r.getName().equals(regionName)) {
-                    showExploreRegion(r);
-                    break;
-                }
-            }
-        } else if (e.getActionCommand().startsWith("log_")) {
-            String regionName = e.getActionCommand().substring(4);
+        } else {
+            return false;
+        }
+        return true;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles all gameplay commands with underscores
+    private void handleGameplayCommands(String command) {
+        if (handleRegionGameplayCommands(command)) {
+            return;
+        }
+        handlePlantGameplayCommands(command);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles plant-related gameplay commands
+    private void handlePlantGameplayCommands(String command) {
+        if (command.startsWith("viewPlant_")) {
+            handleViewPlantCommand(command);
+        } else if (command.startsWith("collect_")) {
+            handleCollectCommand(command);
+        } else if (command.startsWith("viewBackpackPlant_")) {
+            handleViewBackpackPlantCommand(command);
+        } else if (command.startsWith("eat_")) {
+            handleEatCommand(command);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles region-related gameplay commands, returns true if handled
+    private boolean handleRegionGameplayCommands(String command) {
+        if (handleRegionNavigationCommands(command)) {
+            return true;
+        }
+        return handleRegionLogbookCommands(command);
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles region navigation commands, returns true if handled
+    private boolean handleRegionNavigationCommands(String command) {
+        if (command.startsWith("explore_") || command.startsWith("backToExplore_")) {
+            String regionName = command.substring(command.indexOf("_") + 1);
+            findAndShowRegion(regionName);
+            return true;
+        }
+        return false;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles region logbook commands, returns true if handled
+    private boolean handleRegionLogbookCommands(String command) {
+        if (command.startsWith("log_")) {
+            String regionName = command.substring(4);
             for (Region r : game.getRegions()) {
                 if (r.getName().equals(regionName)) {
                     game.getLogbook().addRegion(r);
                     JOptionPane.showMessageDialog(this, "Region added to logbook!");
-                    showExploreRegion(r); // Stay on same screen
-                    break;
+                    showExploreRegion(r);
+                    return true;
                 }
             }
-        } else if ("backToRegions".equals(e.getActionCommand())) {
-            showRegions();
-        } else if (e.getActionCommand().startsWith("remove_")) {
-            String regionName = e.getActionCommand().substring(7);
+        } else if (command.startsWith("remove_")) {
+            String regionName = command.substring(7);
             for (Region r : game.getLogbook().getLoggedRegions()) {
                 if (r.getName().equals(regionName)) {
                     game.getLogbook().removeRegion(r);
-                    showLogbook(); // Refresh
-                    break;
+                    showLogbook();
+                    return true;
                 }
             }
-        } else if (e.getActionCommand().startsWith("viewPlant_")) {
-            String[] parts = e.getActionCommand().split("_");
-            String regionName = parts[1];
-            String plantSpecies = parts[2];
-            
-            for (Region r : game.getRegions()) {
-                if (r.getName().equals(regionName)) {
-                    for (Plant p : r.getRegionPlants()) {
-                        if (p.getSpecies().equals(plantSpecies)) {
-                            showPlantView(r, p);
-                            break;
-                        }
+        }
+        return false;
+    }
+
+    // MODIFIES: this
+    // EFFECTS: finds region by name and shows it
+    private void findAndShowRegion(String regionName) {
+        for (Region r : game.getRegions()) {
+            if (r.getName().equals(regionName)) {
+                showExploreRegion(r);
+                break;
+            }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles view plant command
+    private void handleViewPlantCommand(String command) {
+        String[] parts = command.split("_");
+        String regionName = parts[1];
+        String plantSpecies = parts[2];
+        for (Region r : game.getRegions()) {
+            if (r.getName().equals(regionName)) {
+                for (Plant p : r.getRegionPlants()) {
+                    if (p.getSpecies().equals(plantSpecies)) {
+                        showPlantView(r, p);
+                        return;
                     }
-                    break;
                 }
+                break;
             }
-        } else if (e.getActionCommand().startsWith("collect_")) {
-            String[] parts = e.getActionCommand().split("_");
-            String regionName = parts[1];
-            String plantSpecies = parts[2];
-            
-            for (Region r : game.getRegions()) {
-                if (r.getName().equals(regionName)) {
-                    for (Plant p : r.getRegionPlants()) {
-                        if (p.getSpecies().equals(plantSpecies)) {
-                            game.getPlayer().addPlant(p);
-                            r.getRegionPlants().remove(p);
-                            JOptionPane.showMessageDialog(this, "Added " + p.getSpecies() + " to backpack!");
-                            showExploreRegion(r); // Back to region view
-                            break;
-                        }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles collect plant command
+    private void handleCollectCommand(String command) {
+        String[] parts = command.split("_");
+        String regionName = parts[1];
+        String plantSpecies = parts[2];
+        for (Region r : game.getRegions()) {
+            if (r.getName().equals(regionName)) {
+                for (Plant p : r.getRegionPlants()) {
+                    if (p.getSpecies().equals(plantSpecies)) {
+                        game.getPlayer().addPlant(p);
+                        r.getRegionPlants().remove(p);
+                        JOptionPane.showMessageDialog(this, "Added " + p.getSpecies() + " to backpack!");
+                        showExploreRegion(r);
+                        return;
                     }
-                    break;
                 }
+                break;
             }
-        } else if (e.getActionCommand().startsWith("backToExplore_")) {
-            String regionName = e.getActionCommand().substring(14);
-            for (Region r : game.getRegions()) {
-                if (r.getName().equals(regionName)) {
-                    showExploreRegion(r);
-                    break;
-                }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles view backpack plant command
+    private void handleViewBackpackPlantCommand(String command) {
+        String plantSpecies = command.substring(18);
+        for (Plant p : game.getPlayer().getBackpackContents()) {
+            if (p.getSpecies().equals(plantSpecies)) {
+                showBackpackPlantView(p);
+                return;
             }
-        } else if (e.getActionCommand().startsWith("viewBackpackPlant_")) {
-            String plantSpecies = e.getActionCommand().substring(18);
-            for (Plant p : game.getPlayer().getBackpackContents()) {
-                if (p.getSpecies().equals(plantSpecies)) {
-                    showBackpackPlantView(p);
-                    break;
-                }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: handles eat plant command
+    private void handleEatCommand(String command) {
+        String plantSpecies = command.substring(4);
+        for (Plant p : game.getPlayer().getBackpackContents()) {
+            if (p.getSpecies().equals(plantSpecies)) {
+                game.getPlayer().eatPlant(p);
+                JOptionPane.showMessageDialog(this, "Ate " + p.getSpecies() + "!");
+                showBackpack();
+                return;
             }
-        } else if (e.getActionCommand().startsWith("eat_")) {
-            String plantSpecies = e.getActionCommand().substring(4);
-            for (Plant p : game.getPlayer().getBackpackContents()) {
-                if (p.getSpecies().equals(plantSpecies)) {
-                    game.getPlayer().eatPlant(p);
-                    JOptionPane.showMessageDialog(this, "Ate " + p.getSpecies() + "!");
-                    showBackpack(); // Refresh backpack
-                    break;
-                }
-            }
-        } else if ("backToBackpack".equals(e.getActionCommand())) {
-            showBackpack();
         }
     }
 
@@ -295,38 +364,16 @@ public class GameGUI extends JFrame implements ActionListener {
     public void showBackpack() {
 
         getContentPane().removeAll();
-
-        JPanel mainPanel = new JPanel(new BorderLayout()) {
-            @Override
-            protected void paintComponent(Graphics g) {
-                super.paintComponent(g);
-                String path = "/Users/samantha/Documents/CPSC210/ProjectStarter/Art/SymbBackground.png";
-                ImageIcon background = new ImageIcon(path);
-                g.drawImage(background.getImage(), 0, 0, getWidth(), getHeight(), this);
-            }
-        };
+        JPanel mainPanel = createBackgroundPanel();
         
-        // Title
-        JLabel title = new JLabel("Your Backpack", SwingConstants.CENTER);
-        title.setFont(new Font("Serif", Font.BOLD, 24));
-        title.setForeground(Color.WHITE);
-        mainPanel.add(title, BorderLayout.NORTH);
+        mainPanel.add(createBackpackTitle(), BorderLayout.NORTH);
         
         // Center panel with grid layout - 2 columns max
         JPanel centerPanel = new JPanel(new GridLayout(0, 2, 15, 15));
         centerPanel.setOpaque(false);
         centerPanel.setBorder(BorderFactory.createEmptyBorder(85, 145, 85, 110));
         
-        for (Plant p : game.getPlayer().getBackpackContents()) {
-            JButton btn = createStyledButton(p.getSpecies(), "viewBackpackPlant_" + p.getSpecies());
-            btn.setPreferredSize(new Dimension(150, 25));
- 
-            // Wrap button to prevent stretching
-            JPanel buttonWrapper = new JPanel(new FlowLayout());
-            buttonWrapper.setOpaque(false);
-            buttonWrapper.add(btn);
-            centerPanel.add(buttonWrapper);
-        }
+        addPlantButtons(centerPanel);
         
         JScrollPane scroll = new JScrollPane(centerPanel);
         scroll.setOpaque(false);
@@ -484,7 +531,7 @@ public class GameGUI extends JFrame implements ActionListener {
             }
         };
     }
-    
+
     // MODIFIES: this
     // EFFECTS: applies styling to a button buy changing the border and font
     private JButton createStyledButton(String text, String actionCommand) {
@@ -495,6 +542,29 @@ public class GameGUI extends JFrame implements ActionListener {
         button.setFocusPainted(false);
         button.setFont(new Font("Courier New", Font.BOLD, 16));
         return button;
+    }
+
+    // MODIFIES: centerPanel
+    // EFFECTS: adds plant buttons to the center panel
+    private void addPlantButtons(JPanel centerPanel) {
+        for (Plant p : game.getPlayer().getBackpackContents()) {
+            JButton btn = createStyledButton(p.getSpecies(), "viewBackpackPlant_" + p.getSpecies());
+            btn.setPreferredSize(new Dimension(150, 25));
+            
+            JPanel buttonWrapper = new JPanel(new FlowLayout());
+            buttonWrapper.setOpaque(false);
+            buttonWrapper.add(btn);
+            centerPanel.add(buttonWrapper);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: creates and returns a styled title label for the backpack screen
+    private JLabel createBackpackTitle() {
+        JLabel title = new JLabel("Your Backpack", SwingConstants.CENTER);
+        title.setFont(new Font("Serif", Font.BOLD, 24));
+        title.setForeground(Color.WHITE);
+        return title;
     }
 
     // MODIFIES: this
