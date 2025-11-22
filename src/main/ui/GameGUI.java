@@ -450,30 +450,41 @@ public class GameGUI extends JFrame implements ActionListener {
     // EFFECTS: shows logbook entries with remove options
     public void showLogbook() {
         getContentPane().removeAll();
+        JPanel mainPanel = createBackgroundPanel();
+        JPanel centerPanel = new JPanel(new GridLayout(0, 2, 15, 15));
+        centerPanel.setOpaque(false);
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(105, 140, 105, 105));
         
-        JPanel logbookPanel = new JPanel(new BorderLayout());
-        JPanel entriesPanel = new JPanel(new GridLayout(0, 1));
-        
-        // Create remove button for each logged region
         for (Region r : game.getLogbook().getLoggedRegions()) {
-            JPanel entryPanel = new JPanel(new FlowLayout());
-            entryPanel.add(new JLabel(r.getName()));
-            JButton removeButton = createStyledButton("Remove", "remove_" + r.getName());
-            entryPanel.add(removeButton);
-            entriesPanel.add(entryPanel);
+            addLogbookEntry(centerPanel, r);
         }
-
-        logbookPanel.add(new JScrollPane(entriesPanel), BorderLayout.CENTER);
-        logbookPanel.add(backButton, BorderLayout.SOUTH);
         
-        // WRAP WITH BACKGROUND:
-        JPanel backgroundPanel = createBackgroundPanel();
-        backgroundPanel.add(logbookPanel, BorderLayout.CENTER);
-
-        add(backgroundPanel);
+        JScrollPane scroll = new JScrollPane(centerPanel);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
+        scroll.setBorder(BorderFactory.createEmptyBorder());
+        mainPanel.add(scroll, BorderLayout.CENTER);
+        mainPanel.add(backButton, BorderLayout.SOUTH);
+        setContentPane(mainPanel);
         revalidate();
         repaint();
+    }
 
+
+    // EFFECTS: adds logbook entries and formats remove buttons
+    private void addLogbookEntry(JPanel centerPanel, Region r) {
+        JPanel entryPanel = new JPanel();
+        entryPanel.setLayout(new BoxLayout(entryPanel, BoxLayout.Y_AXIS));
+        entryPanel.setOpaque(false);
+        entryPanel.add(new JLabel(r.getName()));
+        JButton btn = createStyledButton("Remove", "remove_" + r.getName());
+        btn.setPreferredSize(new Dimension(150, 25));
+        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        entryPanel.add(btn);
+        JPanel wrapper = new JPanel(new FlowLayout());
+        wrapper.setOpaque(false);
+        wrapper.add(entryPanel);
+        centerPanel.add(wrapper);
     }
 
     private String getPlantInfoText(Plant plant) {
