@@ -339,7 +339,7 @@ public class GameGUI extends JFrame implements ActionListener {
         repaint();
     }
 
-    // displays player stats
+    // EFFECTS: displays player stats
     public void showStats() {
 
         getContentPane().removeAll();
