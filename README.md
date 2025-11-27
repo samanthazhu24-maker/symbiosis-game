@@ -36,3 +36,15 @@ replenish hunger, but will also eat the player's memories/emotions, making progr
 - You can locate my visual component by looking at the background image that appears on all game screens including the backpack, logbook, and plant view screens
 - You can save the state of my application by clicking the "Save Game" button on the main menu
 - You can reload the state of my application by clicking the "Load Game" button on the main menu
+
+# Phase 4: Task 2
+Thu Nov 27 02:51:44 PST 2025
+Collected plant: Dermafruit
+Thu Nov 27 02:51:50 PST 2025
+Collected plant: Veined Tomato
+Thu Nov 27 02:51:58 PST 2025
+Collected plant: Fasciated Daisy
+Thu Nov 27 02:52:09 PST 2025
+Ate plant: Fasciated Daisy
+Thu Nov 27 02:52:13 PST 2025
+Ate plant: Dermafruit

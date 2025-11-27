@@ -48,13 +48,15 @@ public class Player implements Writable {
         sanity = Math.max(0, Math.min(100, sanity));
         memory = Math.max(0, Math.min(100, memory));
 
-        backpack.remove(p);       
+        backpack.remove(p);    
+        EventLog.getInstance().logEvent(new Event("Ate plant: " + p.getSpecies()));   
     }
 
     // MODIFIES: this
     // EFFECTS: adds the plant p to backpack
     public void addPlant(Plant p) {
         backpack.add(p);
+        EventLog.getInstance().logEvent(new Event("Collected plant: " + p.getSpecies()));
     }
 
     // EFFECTS: returns if player has died of starvation

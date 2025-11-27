@@ -6,6 +6,8 @@
 
 package ui;
 
+import model.EventLog;
+import model.Event;
 import model.GameManager;
 import model.Plant;
 import model.Player; 
@@ -41,6 +43,15 @@ public class GameGUI extends JFrame implements ActionListener {
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
+
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent windowEvent) {
+                for (model.Event e : EventLog.getInstance()) {
+                    System.out.println(e);
+                }
+            }
+        });
     }
 
     // MODIFIES: this
