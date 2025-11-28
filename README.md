@@ -48,3 +48,10 @@ Thu Nov 27 02:52:09 PST 2025
 Ate plant: Fasciated Daisy
 Thu Nov 27 02:52:13 PST 2025
 Ate plant: Dermafruit
+
+# Phase 4: Task 3
+Reflecting on the design presented in the UML class diagram, I would prioritize refactoring the GameManager to handle less responsiblities.
+GameManager has become a central hub that controls too many aspects of the game, including all logic and all player actions. This makes the system too rigid. I would refactor by delegating specific tasks to different classes. For example, I would have a ActionHandler class that handles player actions, a stateManager that handles the current state, and RuleEnforcer that handles specific rules, like determining game over, what happends when the player eats a specific plant, etc.
+
+Second, I would split the GameGUI class into smaller, dedicated components such as a StatsPanel, BackpackPanel, and ActionPanel. Currently, this single class is far too large, which makes it very confusing to navigate. Separating its responsibilities would make the UI code easier to maintain, test, and extend without affecting the application's core logic.
+
